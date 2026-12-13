@@ -50,7 +50,7 @@ class XWordSearch(WordSearch):
         )
 
     def search(
-        self, word: str, find_all: bool = False
+        self, word: str, *, find_all: bool = False
     ) -> WordSearch.Match | WordSearch.Matches:
         if not word:
             return []

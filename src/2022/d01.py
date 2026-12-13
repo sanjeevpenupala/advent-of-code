@@ -2,12 +2,12 @@ def parse(data: str) -> dict[int, tuple]:
     elfs_cals = []
     elf_total_cals = 0
     for line in data.splitlines():
-        line = line.strip()
-        if not line:
+        stripped = line.strip()
+        if not stripped:
             elfs_cals.append(elf_total_cals)
             elf_total_cals = 0
         else:
-            cals = int(line)
+            cals = int(stripped)
             elf_total_cals += cals
     return {1: (elfs_cals,), 2: (elfs_cals,)}
 

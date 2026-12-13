@@ -34,19 +34,19 @@ def part1(data: list[str]) -> int:  # noqa: C901
         return dir_size
 
     for line in data:
-        line = line.strip()
+        stripped = line.strip()
         cwd_str = "/".join(cwd)
 
-        if match := CD.match(line):
+        if match := CD.match(stripped):
             dir_name = match[1]
             if dir_name == "..":
                 cwd.pop()
             else:
                 cwd.append(dir_name)
-        elif match := FILE.match(line):
+        elif match := FILE.match(stripped):
             file_size, file_name = match.group(1, 2)
             dir_info[cwd_str]["files"].append((file_size, file_name))
-        elif match := DIR.match(line):
+        elif match := DIR.match(stripped):
             nested_dir_path = "/".join([*cwd, match[1]])
             dir_info[cwd_str]["dirs"].append(nested_dir_path)
     get_dir_size("/")
@@ -69,19 +69,19 @@ def part2(data: list[str]) -> int | None:  # noqa: C901
 
     cwd = []
     for line in data:
-        line = line.strip()
+        stripped = line.strip()
         cwd_str = "/".join(cwd)
 
-        if match := CD.match(line):
+        if match := CD.match(stripped):
             dir_name = match[1]
             if dir_name == "..":
                 cwd.pop()
             else:
                 cwd.append(dir_name)
-        elif match := FILE.match(line):
+        elif match := FILE.match(stripped):
             file_size, file_name = match.group(1, 2)
             dir_info[cwd_str]["files"].append((file_size, file_name))
-        elif match := DIR.match(line):
+        elif match := DIR.match(stripped):
             nested_dir_path = "/".join([*cwd, match[1]])
             dir_info[cwd_str]["dirs"].append(nested_dir_path)
 

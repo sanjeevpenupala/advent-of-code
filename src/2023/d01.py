@@ -29,17 +29,17 @@ def part1(data: list[str]) -> int:
 def part2(data: list[str]) -> int:
     total = 0
     for line in data:
-        line = line.strip()
+        stripped = line.strip()
         pos: list[tuple[str, int]] = []
 
         # Add all numbers to a list of tuples (number, position)
         # First, add all number words and their positions to the list
         for key, value in WORD_TO_NUM.items():
-            pos.extend((value, match.span()[0]) for match in re.finditer(key, line))
+            pos.extend((value, match.span()[0]) for match in re.finditer(key, stripped))
 
         # Next, add all numbers and their positions to the list
         pos.extend(
-            (match.group(), match.span()[0]) for match in re.finditer(r"\d", line)
+            (match.group(), match.span()[0]) for match in re.finditer(r"\d", stripped)
         )
 
         # Sort the list by position

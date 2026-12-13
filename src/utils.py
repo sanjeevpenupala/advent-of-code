@@ -99,6 +99,7 @@ class WordSearch:
     def __init__(
         self,
         grid: Grid[str] | Sequence[str],
+        *,
         case_sensitive: bool = True,
     ) -> None:
         """Initialize a WordSearch instance.
@@ -172,7 +173,7 @@ class WordSearch:
                 matches.append(positions)
         return matches
 
-    def search(self, word: str, find_all: bool = False) -> Match | Matches:
+    def search(self, word: str, *, find_all: bool = False) -> Match | Matches:
         """Search for a word in the grid.
 
         Args:

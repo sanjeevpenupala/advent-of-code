@@ -40,8 +40,8 @@ def part1(data: list[str]) -> int:  # noqa: C901
     tail_positions: set[tuple[int, ...]] = set()
 
     for line in data:
-        line = line.strip().split()
-        direction, distance = line[0], int(line[1])
+        parts = line.strip().split()
+        direction, distance = parts[0], int(parts[1])
         move(direction, distance, head, tail, tail_positions)
 
     return len(tail_positions)
@@ -105,8 +105,8 @@ def part2(data: list[str]) -> int:  # noqa: C901
     tail_positions: set[tuple[int, ...]] = set()
 
     for line in data:
-        line = line.strip().split()
-        direction, distance = line[0], int(line[1])
+        parts = line.strip().split()
+        direction, distance = parts[0], int(parts[1])
         move(direction, distance, knots, tail_positions)
 
     return len(tail_positions)

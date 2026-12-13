@@ -15,17 +15,17 @@ def part1(data: list[str]) -> int:
     cycle_num = 0
 
     for line in data:
-        line = line.strip()
+        instruction = line.strip()
         flag = 0
         while flag < 2:
             cycle_num += 1
             flag += 1
             if cycle_num in (20, 60, 100, 140, 180, 220):
                 signal_strengths.append(cycle_num * x)
-            if (match := ADDX.match(line)) and flag == 2:
+            if (match := ADDX.match(instruction)) and flag == 2:
                 add_num = int(match[1])
                 x += add_num
-            elif NOOP.match(line):
+            elif NOOP.match(instruction):
                 flag = 2  # End of Cycle
 
     return sum(signal_strengths)
@@ -37,7 +37,7 @@ def part2(data: list[str]) -> str:
     cycle_num = 0
 
     for line in data:
-        line = line.strip()
+        instruction = line.strip()
         flag = 0
         while flag < 2:
             cycle_num += 1
@@ -48,10 +48,10 @@ def part2(data: list[str]) -> str:
                 "#" if ((cycle_num - 1) % 40) in sprite_position else "."
             )
 
-            if (match := ADDX.match(line)) and flag == 2:
+            if (match := ADDX.match(instruction)) and flag == 2:
                 add_num = int(match[1])
                 x += add_num
-            elif NOOP.match(line):
+            elif NOOP.match(instruction):
                 flag = 2  # End of Cycle
 
     return "\n".join("".join(crt[i : i + 40]) for i in range(0, len(crt), 40))

@@ -7,8 +7,8 @@ Line = tuple[Vent, Vent]
 def parse(data: str) -> dict[int, tuple]:
     lines: list[Line] = []
     for line in data.splitlines():
-        line = line.strip()
-        vents = line.split(" -> ")
+        stripped = line.strip()
+        vents = stripped.split(" -> ")
         x1, y1 = map(int, vents[0].split(","))
         x2, y2 = map(int, vents[1].split(","))
         vent1, vent2 = (x1, y1), (x2, y2)

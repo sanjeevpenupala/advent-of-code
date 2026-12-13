@@ -5,7 +5,7 @@ How to name things in a solution so that future you can read it. Read the puzzle
 ## The rules
 
 1. **Use the puzzle's words.** Underline the nouns in the puzzle (containers, elves, crates, beams) and name things after them. Avoid names that fit any puzzle: `data`, `nums`, `arr`, `result`, `temp`.
-2. **Name it for what it is right now.** Raw text is a `line`; after `int()` it is a `container_id`. When a value changes form, it gets a new name.
+2. **Name it for what it is right now.** Raw text is a `line`; after `int()` it is a `container_id`. When a value changes form, it gets a new name. Ruff enforces part of this: `PLW2901` flags reassigning a loop variable, as in `for line in lines: line = line.strip()`.
 3. **Loop variable = singular of the collection.** `for container_id in container_ids`, `for elf in elves`, `for row in grid`.
 4. **Unpack pairs instead of indexing.** `for value, count in pairs` beats `pair[0]` and `pair[1]`. Name the half you ignore `_` or `_count`.
 5. **Let the name show the shape** (see the table below).

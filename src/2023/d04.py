@@ -9,8 +9,8 @@ def parse(data: str) -> dict[int, tuple]:
 def part1(data: list[str]) -> int:
     points = 0
     for line in data:
-        line = line.strip()
-        winning_nums, my_nums = line.split(": ")[1].split(" | ")
+        card = line.strip()
+        winning_nums, my_nums = card.split(": ")[1].split(" | ")
         winning_nums, my_nums = (
             set(map(int, winning_nums.split())),
             set(map(int, my_nums.split())),
@@ -24,8 +24,8 @@ def part2(data: list[str]) -> int:
     copies: Counter[int] = Counter()
 
     for idx, line in enumerate(data, start=1):
-        line = line.strip()
-        winning_nums, my_nums = line.split(": ")[1].split(" | ")
+        card = line.strip()
+        winning_nums, my_nums = card.split(": ")[1].split(" | ")
         winning_nums, my_nums = (
             set(map(int, winning_nums.split())),
             set(map(int, my_nums.split())),
