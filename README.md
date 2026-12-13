@@ -8,11 +8,16 @@ This README is for future me, opening the repo each December having forgotten ho
 
 Do these once, before day 1.
 
-1. Install the tools if this is a new machine: [uv](https://docs.astral.sh/uv/getting-started/installation/) is the only one you install by hand.
+1. New machine only: install [uv](https://docs.astral.sh/uv/getting-started/installation/), then Poe the Poet as a global tool:
+
+   ```bash
+   uv tool install poethepoet
+   ```
+
 2. Run setup. It syncs dependencies, creates `.env` from `.env.example` if missing, and installs the git hooks.
 
    ```bash
-   uv run poe setup
+   poe setup
    ```
 
 3. Refresh the AoC session token in `.env` (it expires, and last year's will not work):
@@ -26,7 +31,7 @@ Do these once, before day 1.
    uv run prek update
    ```
 
-Expected result: `uv run poe run -y 2025 -d 1` prints both answers for 2025 day 1.
+Expected result: `poe run -y 2025 -d 1` prints both answers for 2025 day 1.
 
 ## Daily loop
 
@@ -35,28 +40,28 @@ Puzzles unlock at midnight US Eastern (11 PM Central). Year and day default to t
 1. Generate the files for today:
 
    ```bash
-   uv run poe gen
+   poe gen
    ```
 
-   This creates `src/YYYY/dDD.py` and `tests/YYYY/dDD.json`, and asks an LLM to copy the puzzle's examples into the JSON. If that fails, the JSON is an empty template: paste the example and answers in yourself. Generating before midnight Eastern? Pass the day: `uv run poe gen -d 5`.
+   This creates `src/YYYY/dDD.py` and `tests/YYYY/dDD.json`, and asks an LLM to copy the puzzle's examples into the JSON. If that fails, the JSON is an empty template: paste the example and answers in yourself. Generating before midnight Eastern? Pass the day: `poe gen -d 5`.
 
 2. Write `parse`, `part1` and `part2` in `src/YYYY/dDD.py` (see [Solution file contract](#solution-file-contract)).
 3. Test against the examples (`-p 1` or `-p 2` for one part):
 
    ```bash
-   uv run poe test -p 1
+   poe test -p 1
    ```
 
 4. Run on your real input:
 
    ```bash
-   uv run poe run
+   poe run
    ```
 
 5. Submit:
 
    ```bash
-   uv run poe submit 1
+   poe submit 1
    ```
 
 6. Commit. Messages must follow [Conventional Commits](https://www.conventionalcommits.org/) (a hook checks):
@@ -67,19 +72,21 @@ Puzzles unlock at midnight US Eastern (11 PM Central). Year and day default to t
 
 ## Commands
 
-List every task with `uv run poe`. Add `--help` after a task name for its options.
+List every task with `poe`. Add `--help` after a task name for its options. Bare `poe` runs each task inside the project's uv environment (it sees `uv.lock` and wraps the task in `uv run`), so you never type `uv run`.
 
-| Command                                   | What it does                                                    |
-| ----------------------------------------- | --------------------------------------------------------------- |
-| `uv run poe setup`                        | Install deps, create `.env`, install git hooks                  |
-| `uv run poe gen [-y Y] [-d D]`            | Create solution and test files; `-d 1 5` makes days 1 through 5 |
-| `uv run poe extract [-y Y] [-d D]`        | Re-run LLM example extraction for an existing day               |
-| `uv run poe test [-y Y] [-d D] [-p 1\|2]` | Run the examples in `tests/YYYY/dDD.json`; no input download    |
-| `uv run poe run [-y Y] [-d D]`            | Run both parts on your real input, with timings                 |
-| `uv run poe submit 1\|2 [-y Y] [-d D]`    | Submit an answer                                                |
-| `uv run poe lint`                         | Ruff lint with autofix                                          |
-| `uv run poe fmt`                          | Ruff format                                                     |
-| `uv run poe hooks`                        | Run every git hook on every file                                |
+| Command                            | What it does                                                    |
+| ---------------------------------- | --------------------------------------------------------------- |
+| `poe setup`                        | Install deps, create `.env`, install git hooks                  |
+| `poe gen [-y Y] [-d D]`            | Create solution and test files; `-d 1 5` makes days 1 through 5 |
+| `poe extract [-y Y] [-d D]`        | Re-run LLM example extraction for an existing day               |
+| `poe test [-y Y] [-d D] [-p 1\|2]` | Run the examples in `tests/YYYY/dDD.json`; no input download    |
+| `poe run [-y Y] [-d D]`            | Run both parts on your real input, with timings                 |
+| `poe submit 1\|2 [-y Y] [-d D]`    | Submit an answer                                                |
+| `poe lint`                         | Ruff lint with autofix                                          |
+| `poe fmt`                          | Ruff format                                                     |
+| `poe types`                        | Type check with ty                                              |
+| `poe check`                        | Lint, format, then type check                                   |
+| `poe hooks`                        | Run every git hook on every file                                |
 
 Tasks live in `pyproject.toml` under `[tool.poe.tasks.*]` ([Poe the Poet](https://poethepoet.natn.io/)). uv has no task runner of its own yet; [astral-sh/uv#5903](https://github.com/astral-sh/uv/issues/5903) tracks it. If it ships, the tasks can move.
 
@@ -146,4 +153,4 @@ Real puzzle inputs are not in the repo: [advent-of-code-data](https://github.com
 
 ## Git hooks
 
-[prek](https://prek.j178.dev) runs the hooks in `prek.toml` on every commit: file hygiene checks, gitleaks (blocks committed secrets), typos, markdownlint, prettier, taplo, ruff, and a Conventional Commits check on the message. Ruff lint is off for 2021 to 2024 (`per-file-ignores` in `pyproject.toml`), since that code predates the rules.
+[prek](https://prek.j178.dev) runs the hooks in `prek.toml` on every commit: file hygiene checks, gitleaks (blocks committed secrets), typos, markdownlint, prettier, taplo, ruff, ty, and a Conventional Commits check on the message. Ruff lint is off for 2021 to 2024 (`per-file-ignores` in `pyproject.toml`), since that code predates the rules. ty checks every year. Its hook checks the whole project on every commit, not only changed files, because a change in one file can break another.

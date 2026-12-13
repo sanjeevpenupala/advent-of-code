@@ -12,7 +12,7 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["poethepoet>=0.49.0", "prek>=0.6.1", "ruff>=0.17.6"]
+dev = ["prek>=0.6.1", "ruff>=0.17.6", "ty>=1.4.0"]
 
 [tool.ruff.lint]
 select = ["ALL"]
@@ -60,10 +60,6 @@ docstring-code-format = true
 [tool.ruff.lint.pydocstyle]
 convention = "google"
 
-[tool.pyright]
-reportAssignmentType = "none"
-reportOptionalMemberAccess = "none"
-reportPossiblyUnboundVariable = "none"
 
 # Tasks (Poe the Poet). List them: `uv run poe`. Help for one: `uv run poe test --help`.
 # Year and day default to today in US Eastern time (puzzles unlock at midnight ET).
@@ -164,6 +160,14 @@ cmd = "ruff check --fix ."
 [tool.poe.tasks.fmt]
 help = "Ruff format"
 cmd = "ruff format ."
+
+[tool.poe.tasks.types]
+help = "Type check with ty"
+cmd = "ty check"
+
+[tool.poe.tasks.check]
+help = "Lint, format, then type check"
+sequence = ["lint", "fmt", "types"]
 
 [tool.poe.tasks.hooks]
 help = "Run every git hook on every file"

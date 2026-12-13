@@ -61,6 +61,13 @@ repo = "https://github.com/astral-sh/ruff-pre-commit"
 rev = "v0.17.6"
 hooks = [{ id = "ruff-check", args = ["--fix"] }, { id = "ruff-format" }]
 
+# Type checking. Checks the whole project on every commit (a change in one file
+# can break another), using the deps in pyproject.toml.
+[[repos]]
+repo = "https://github.com/astral-sh/ty-pre-commit"
+rev = "v1.4.0"
+hooks = [{ id = "ty" }]
+
 # Conventional commit messages (feat:, fix:, chore:, ...).
 [[repos]]
 repo = "https://github.com/commitizen-tools/commitizen"
