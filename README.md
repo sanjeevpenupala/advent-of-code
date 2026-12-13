@@ -66,11 +66,13 @@ Puzzles unlock at midnight US Eastern (11 PM Central). Year and day default to t
    poe run
    ```
 
-5. Submit:
+5. Submit. It sends the first unsolved part (part 1, then part 2 once part 1 is accepted):
 
    ```bash
-   poe submit 1
+   poe submit
    ```
+
+   Force a part with `poe submit 2`.
 
 6. Commit. Messages must follow [Conventional Commits](https://www.conventionalcommits.org/) (a hook checks):
    - Part 1 only: `feat: 2025 day 09 part 1`
@@ -89,7 +91,7 @@ List every task with `poe`. Add `--help` after a task name for its options. Bare
 | `poe extract [-y Y] [-d D]`        | Re-run LLM example extraction for an existing day                 |
 | `poe test [-y Y] [-d D] [-p 1\|2]` | Run the examples in `tests/YYYY/dDD.json`; no input download      |
 | `poe run [-y Y] [-d D]`            | Run both parts on your real input, with timings                   |
-| `poe submit 1\|2 [-y Y] [-d D]`    | Submit an answer                                                  |
+| `poe submit [1\|2] [-y Y] [-d D]`  | Submit the first unsolved part, or the part you name              |
 | `poe lint`                         | Ruff lint with autofix                                            |
 | `poe fmt`                          | Ruff format                                                       |
 | `poe types`                        | Type check with ty                                                |

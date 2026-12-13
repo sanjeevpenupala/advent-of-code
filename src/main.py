@@ -12,6 +12,7 @@ from dotenv import find_dotenv, load_dotenv
 load_dotenv(find_dotenv())
 
 from aocd import get_data, submit
+from aocd.models import Puzzle
 
 from tests.test import run_tests
 
@@ -60,10 +61,14 @@ def parse_args() -> Namespace:
     action_group.add_argument(
         "-s",
         "--submit",
-        nargs=1,
+        nargs="?",
         type=int,
         choices=[1, 2],
-        help="Submit your solution. Specify 1 or 2 for which part to submit.",
+        const=0,
+        help=(
+            "Submit your solution. Optionally, specify 1 or 2; "
+            "default is the first unsolved part."
+        ),
     )
 
     return parser.parse_args()
@@ -118,6 +123,15 @@ def run_test_mode(
             )
 
 
+def next_unsolved_part(year: int, day: int) -> int | None:
+    puzzle = Puzzle(year=year, day=day)
+    if not puzzle.answered_a:
+        return 1
+    if not puzzle.answered_b:
+        return 2
+    return None
+
+
 def run_submit_mode(
     year: int,
     day: int,
@@ -125,6 +139,12 @@ def run_submit_mode(
     solution: ModuleType,
     data: str,
 ) -> None:
+    if submit_part == 0:
+        next_part = next_unsolved_part(year, day)
+        if next_part is None:
+            print(f"Year {year}, Day {day} is fully solved. Nothing to submit.")
+            return
+        submit_part = next_part
     match submit_part:
         case 1:
             print(f"Submitting Year {year}, Day {day}, Part 1...")
@@ -179,8 +199,8 @@ def main() -> None:
         return
 
     data = get_data(day=day, year=year)
-    if args.submit:
-        run_submit_mode(year, day, args.submit[0], solution, data)
+    if args.submit is not None:
+        run_submit_mode(year, day, args.submit, solution, data)
     else:
         run_normal_mode(solution, data)
 

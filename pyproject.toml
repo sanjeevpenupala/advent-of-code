@@ -135,13 +135,13 @@ args = [
 ]
 
 [tool.poe.tasks.submit]
-help = "Submit an answer: poe submit 1 (or 2)"
+help = "Submit the first unsolved part (or force one: poe submit 2)"
 cmd = "python -m src.main ${_year:+-y ${_year}} ${_day:+-d ${_day}} -s ${_part}"
 args = [
-    { name = "_part", positional = true, required = true, type = "integer", choices = [
+    { name = "_part", positional = true, type = "integer", choices = [
         1,
         2,
-    ], help = "Part to submit" },
+    ], help = "Part to submit (default: first unsolved)" },
     { name = "_year", options = [
         "-y",
         "--year",
