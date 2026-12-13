@@ -105,7 +105,8 @@ def generate(year: int, days: list[int]) -> None:
             else:
                 shutil.copy(TEST_TEMPLATE_PATH, test_file)
                 print(
-                    f"⚠️  LLM extraction failed for day {day}, created empty template: {test_file}",
+                    f"⚠️  LLM extraction failed for day {day}, "
+                    f"created empty template: {test_file}",
                 )
         else:
             print(f"Skipped: {test_file} (already exists)")

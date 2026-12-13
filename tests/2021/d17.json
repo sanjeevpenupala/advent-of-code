@@ -1,7 +1,7 @@
 [
-    {
-        "example": "target area: x=20..30, y=-10..-5",
-        "part1": "45",
-        "part2": "112"
-    }
+  {
+    "example": "target area: x=20..30, y=-10..-5",
+    "part1": "45",
+    "part2": "112"
+  }
 ]
