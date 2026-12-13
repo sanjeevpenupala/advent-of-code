@@ -7,8 +7,8 @@ priority = {
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = data.strip().splitlines()
-    return {1: (data,), 2: (data,)}
+    lines = data.strip().splitlines()
+    return {1: (lines,), 2: (lines,)}
 
 
 def part1(data):
@@ -23,8 +23,8 @@ def part1(data):
 
 def part2(data):
     priority_sum = 0
-    while elf_group := list(islice(data, 3)):
-        print(elf_group)
+    it = iter(data)
+    while elf_group := list(islice(it, 3)):
         common_item_type = list(
             set.intersection(*[set(rucksack.strip()) for rucksack in elf_group])
         )[0]

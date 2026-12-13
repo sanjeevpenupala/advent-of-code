@@ -2,8 +2,8 @@ openList, closeList = ["(", "[", "{", "<"], [")", "]", "}", ">"]
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = data.splitlines()
-    return {1: (data,), 2: (data,)}
+    chunks = data.splitlines()
+    return {1: (chunks,), 2: (chunks,)}
 
 
 def part1(chunks):

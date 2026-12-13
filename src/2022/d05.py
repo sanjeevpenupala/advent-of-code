@@ -14,14 +14,15 @@ stacks = [
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = data.strip().split("\n\n")
-    return {1: (data[1],), 2: (data[1],)}
+    sections = data.strip().split("\n\n")
+    return {1: (sections[1],), 2: (sections[1],)}
 
 
 def part1(data):
     for line in data:
         # match the line and group the numbers: "move 2 from 4 to 6"
         match = re.match(r"move (\d+) from (\d+) to (\d+)", line)
+        assert match
         crates = int(match.group(1))
         from_stack, to_stack = int(match.group(2)) - 1, int(match.group(3)) - 1
 
@@ -34,6 +35,7 @@ def part1(data):
 def part2(data):
     for line in data:
         match = re.match(r"move (\d+) from (\d+) to (\d+)", line)
+        assert match
         crates = int(match.group(1))
         from_stack, to_stack = int(match.group(2)) - 1, int(match.group(3)) - 1
 

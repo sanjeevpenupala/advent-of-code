@@ -2,8 +2,8 @@ import math
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = [list(map(int, list(row))) for row in data.splitlines()]
-    return {1: (data,), 2: (data,)}
+    hmap = [list(map(int, list(row))) for row in data.splitlines()]
+    return {1: (hmap,), 2: (hmap,)}
 
 
 def checkLowPoint(hmap, row, col):

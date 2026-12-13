@@ -15,9 +15,9 @@ def convert(letter):
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = data.strip().splitlines()
-    data = [line.split() for line in data]
-    return {1: (data,), 2: (data,)}
+    lines = data.strip().splitlines()
+    moves = [line.split() for line in lines]
+    return {1: (moves,), 2: (moves,)}
 
 
 def part1(data):

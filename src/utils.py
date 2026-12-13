@@ -1,7 +1,7 @@
 from collections.abc import Hashable, Iterable, Sequence
 from itertools import chain, zip_longest
 
-from .type_defs import Grid, Pair, T, TComparable
+from src.type_defs import Grid, Pair, T, TComparable
 
 
 class WordSearch:
@@ -295,7 +295,7 @@ def max_with_index(iterable: Iterable[TComparable]) -> tuple[int, TComparable]:
 def transpose(
     grid: Grid[T],
     fillvalue: T | None = None,
-) -> list[list[T | None]]:
+) -> list[list[T]]:
     """Transpose a 2D array (rows become columns and columns become rows).
 
     Handles irregular grids by padding shorter rows with fillvalue.
@@ -320,7 +320,7 @@ def transpose(
     transposed = [list(col) for col in zip_longest(*grid, fillvalue=fillvalue)]
     if fillvalue is None:
         return [[item for item in col if item is not None] for col in transposed]
-    return transposed
+    return transposed  # ty: ignore[invalid-explicit-return]
 
 
 def all_same(iterable: Iterable[T], value: T | None = None) -> bool:
@@ -413,9 +413,9 @@ class DisjointSet[TElement: Hashable]:
         if elements is not None:
             if isinstance(elements, int):
                 # For backward compatibility: integer creates sets 0..n-1
-                elements = range(elements)  # type: ignore[assignment]
+                elements = range(elements)  # ty: ignore[invalid-assignment]
 
-            for element in elements:  # type: ignore[union-attr]
+            for element in elements:  # ty: ignore[not-iterable]
                 self.make_set(element)
 
     def make_set(self, x: TElement) -> None:

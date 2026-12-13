@@ -1,6 +1,18 @@
 import math
+from typing import TypedDict
 
-monkeys = {
+
+class Monkey(TypedDict):
+    items: list[int]
+    op: str
+    op_num: int
+    d_test: int
+    t_monkey: int
+    f_monkey: int
+    inspect_count: int
+
+
+monkeys: dict[int, Monkey] = {
     0: {
         "items": [84, 66, 62, 69, 88, 91, 91],
         "op": "*",
@@ -78,8 +90,8 @@ LCM = math.lcm(*[monkeys[monkey_num]["d_test"] for monkey_num in monkeys])
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = data.strip().splitlines()
-    return {1: (data,), 2: (data,)}
+    lines = data.strip().splitlines()
+    return {1: (lines,), 2: (lines,)}
 
 
 def calculate(num1, op, num2):

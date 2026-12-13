@@ -3,8 +3,8 @@ from src.utils import WordSearch
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = [line.strip() for line in data.strip().splitlines()]
-    return {1: (data,), 2: (data,)}
+    puzzle = [line.strip() for line in data.strip().splitlines()]
+    return {1: (puzzle,), 2: (puzzle,)}
 
 
 def part1(puzzle: Grid[str]) -> int:

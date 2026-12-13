@@ -2,9 +2,9 @@ from collections import Counter
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = data.splitlines()
-    p1 = int(data[0].strip().split(": ")[-1])
-    p2 = int(data[1].strip().split(": ")[-1])
+    lines = data.splitlines()
+    p1 = int(lines[0].strip().split(": ")[-1])
+    p2 = int(lines[1].strip().split(": ")[-1])
     return {1: (p1, p2), 2: (p1, p2)}
 
 

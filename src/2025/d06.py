@@ -18,7 +18,7 @@ def part1(rows: list[list[str]]) -> int:
     total = 0
 
     for problem in problems:
-        numbers: list[int] = map(int, problem[:-1])
+        numbers = map(int, problem[:-1])
         operation = problem[-1]  # Operation at the end of a problem
         match operation:
             case "*":

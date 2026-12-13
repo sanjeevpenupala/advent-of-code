@@ -1,6 +1,6 @@
 def parse(data: str) -> dict[int, tuple]:
-    data = [map(int, line.split()) for line in data.strip().splitlines()]
-    ids_1, ids_2 = map(sorted, zip(*data, strict=False))
+    rows = [map(int, line.split()) for line in data.strip().splitlines()]
+    ids_1, ids_2 = map(sorted, zip(*rows, strict=False))
     return {1: (ids_1, ids_2), 2: (ids_1, ids_2)}
 
 

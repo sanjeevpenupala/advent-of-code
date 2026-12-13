@@ -2,8 +2,8 @@ from itertools import combinations
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = [tuple(map(int, line.split())) for line in data.strip().splitlines()]
-    return {1: (data,), 2: (data,)}
+    reports = [tuple(map(int, line.split())) for line in data.strip().splitlines()]
+    return {1: (reports,), 2: (reports,)}
 
 
 def is_valid_report(report: tuple[int, ...]) -> bool:

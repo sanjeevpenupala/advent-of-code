@@ -9,6 +9,7 @@ def parse(data: str) -> dict[int, tuple]:
         match = re.search(
             r"x=(-?\d+)..(-?\d+),y=(-?\d+)..(-?\d+),z=(-?\d+)..(-?\d+)", coords
         )
+        assert match is not None
         x_min, x_max = int(match[1]), int(match[2])
         y_min, y_max = int(match[3]), int(match[4])
         z_min, z_max = int(match[5]), int(match[6])

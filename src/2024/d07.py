@@ -2,9 +2,9 @@ from collections import deque
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = [line.strip().split(": ") for line in data.strip().splitlines()]
-    data = [(tuple(map(int, nums.split())), int(target)) for target, nums in data]
-    return {1: (data,), 2: (data,)}
+    lines = [line.strip().split(": ") for line in data.strip().splitlines()]
+    equations = [(tuple(map(int, nums.split())), int(target)) for target, nums in lines]
+    return {1: (equations,), 2: (equations,)}
 
 
 def part1(equations: list[tuple[tuple[int, ...], int]]) -> int:

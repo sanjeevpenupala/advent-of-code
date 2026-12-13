@@ -2,8 +2,8 @@ from collections import deque
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = data.strip().splitlines()
-    return {1: (data,), 2: (data,)}
+    lines = data.strip().splitlines()
+    return {1: (lines,), 2: (lines,)}
 
 
 def elevation(letter):

@@ -6,11 +6,11 @@ from src.utils import out_of_bounds
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = [line.strip() for line in data.strip().splitlines()]
-    grid_dims = len(data), len(data[0])
+    lines = [line.strip() for line in data.strip().splitlines()]
+    grid_dims = len(lines), len(lines[0])
 
     antennas = defaultdict(set)
-    for row, line in enumerate(data):
+    for row, line in enumerate(lines):
         for col, char in enumerate(line):
             if char != ".":
                 antennas[char].add((row, col))

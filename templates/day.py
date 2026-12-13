@@ -1,11 +1,11 @@
 def parse(data: str) -> dict[int, tuple]:
-    data = data.strip().splitlines()
-    return {1: (data,), 2: (data,)}
+    lines = data.strip().splitlines()
+    return {1: (lines,), 2: (lines,)}
 
 
-def part1(data: dict[int, tuple]) -> None:
+def part1(lines: list[str]) -> None:
     return
 
 
-def part2(data: dict[int, tuple]) -> None:
+def part2(lines: list[str]) -> None:
     return

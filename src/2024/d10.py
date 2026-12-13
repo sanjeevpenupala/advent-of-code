@@ -6,8 +6,8 @@ from src.utils import out_of_bounds
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = [list(map(int, line.strip())) for line in data.strip().splitlines()]
-    return {1: (data,), 2: (data,)}
+    top_map = [list(map(int, line.strip())) for line in data.strip().splitlines()]
+    return {1: (top_map,), 2: (top_map,)}
 
 
 def get_trailheads(top_map: Grid) -> list[Pair]:

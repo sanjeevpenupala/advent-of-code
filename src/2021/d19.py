@@ -14,6 +14,7 @@ def parse(data: str) -> dict[int, tuple]:
     for scanner in scanners:
         lines = scanner.splitlines()
         match = re.search(r"--- scanner (\d+) ---", lines[0])
+        assert match is not None
         s_num = int(match[1])
 
         scanner_data[s_num] = []

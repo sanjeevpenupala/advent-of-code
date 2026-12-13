@@ -6,8 +6,8 @@ Path = list[tuple[Pair, Pair]]
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = [list(line.strip()) for line in data.strip().splitlines()]
-    return {1: (data,), 2: (data,)}
+    grid = [list(line.strip()) for line in data.strip().splitlines()]
+    return {1: (grid,), 2: (grid,)}
 
 
 def find_path(grid: Grid[str], pos: Pair, direction: Pair) -> Path | None:

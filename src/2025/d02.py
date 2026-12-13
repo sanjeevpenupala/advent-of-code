@@ -3,7 +3,10 @@ from src.utils import factors, split_string
 
 def parse(data: str) -> dict[int, tuple]:
     ranges: list[tuple[int, int]] = [
-        tuple(map(int, range_str.split("-"))) for range_str in data.strip().split(",")
+        (int(start), int(end))
+        for start, end in (
+            range_str.split("-") for range_str in data.strip().split(",")
+        )
     ]
     return {1: (ranges,), 2: (ranges,)}
 

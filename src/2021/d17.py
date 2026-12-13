@@ -5,6 +5,7 @@ def parse(data: str) -> dict[int, tuple]:
     target_area = data.strip()
     x_match = re.search(r"x=(-?\d+)..(-?\d+)", target_area)
     y_match = re.search(r"y=(-?\d+)..(-?\d+)", target_area)
+    assert x_match is not None and y_match is not None
     xf_min, xf_max, yf_min, yf_max = (
         int(x_match[1]),
         int(x_match[2]),

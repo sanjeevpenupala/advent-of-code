@@ -27,9 +27,9 @@ def toInteger(container):
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = data.splitlines()
-    snums = [toInteger(eval(snum)) for snum in data]
-    return {1: (data,), 2: (snums,)}
+    lines = data.splitlines()
+    snums = [toInteger(eval(snum)) for snum in lines]
+    return {1: (lines,), 2: (snums,)}
 
 
 def magnitude(snum):

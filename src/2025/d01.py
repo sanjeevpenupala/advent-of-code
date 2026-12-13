@@ -16,7 +16,7 @@ def part1(rotations: list[int]) -> int:
     dial_position = STARTING_DIAL_NUMBER
     for rotation in rotations:
         dial_position, _ = wrap_step(
-            val=dial_position,
+            value=dial_position,
             min_val=MIN_DIAL_NUMBER,
             max_val=MAX_DIAL_NUMBER,
             step=rotation,
@@ -30,7 +30,7 @@ def part2(rotations: list[int]) -> int:
     dial_position = STARTING_DIAL_NUMBER
     for rotation in rotations:
         new_dial_position, wrap_count = wrap_step(
-            val=dial_position,
+            value=dial_position,
             min_val=MIN_DIAL_NUMBER,
             max_val=MAX_DIAL_NUMBER,
             step=rotation,

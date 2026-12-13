@@ -1,7 +1,7 @@
 def parse(data: str) -> dict[int, tuple]:
-    data = data.split("\n\n")
-    algorithm = data[0].strip()
-    input_image = data[1].splitlines()
+    sections = data.split("\n\n")
+    algorithm = sections[0].strip()
+    input_image = sections[1].splitlines()
     print(algorithm)
 
     return {1: (algorithm, input_image), 2: (algorithm, input_image)}

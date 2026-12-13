@@ -48,6 +48,7 @@ def part1(bingoNums, boards):
             if num != "X":
                 sumOfBoard += int(num)
 
+    assert bingoNum is not None
     return sumOfBoard * int(bingoNum)
 
 
@@ -73,4 +74,5 @@ def part2(bingoNums, boards):
             if num != "X":
                 sumOfBoard += int(num)
 
+    assert bingoNum is not None
     return sumOfBoard * int(bingoNum)

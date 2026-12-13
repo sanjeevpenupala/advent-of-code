@@ -4,8 +4,8 @@ push, pop = heapq.heappush, heapq.heappop  # create aliases for heapq functions
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = data.splitlines()
-    return {1: (data,), 2: (data,)}
+    lines = data.splitlines()
+    return {1: (lines,), 2: (lines,)}
 
 
 def getSuccessors(cavern, state):

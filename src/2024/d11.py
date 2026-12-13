@@ -2,8 +2,8 @@ from functools import cache
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = data.strip().split(" ")
-    return {1: (data,), 2: (data,)}
+    stones = data.strip().split(" ")
+    return {1: (stones,), 2: (stones,)}
 
 
 @cache

@@ -2,8 +2,8 @@ from collections import Counter
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = data.strip().splitlines()
-    return {1: (data,), 2: (data,)}
+    cards = data.strip().splitlines()
+    return {1: (cards,), 2: (cards,)}
 
 
 def part1(data):

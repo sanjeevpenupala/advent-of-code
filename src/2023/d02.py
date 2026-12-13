@@ -3,8 +3,8 @@ from collections import defaultdict
 
 
 def parse(data: str) -> dict[int, tuple]:
-    data = data.strip().splitlines()
-    return {1: (data,), 2: (data,)}
+    games = data.strip().splitlines()
+    return {1: (games,), 2: (games,)}
 
 
 def check(cubes):
