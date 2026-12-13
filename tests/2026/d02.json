@@ -1,0 +1,42 @@
+[
+  {
+    "example": "obbvb",
+    "part1": "16",
+    "part2": ""
+  },
+  {
+    "example": "roygbv",
+    "part1": "11",
+    "part2": ""
+  },
+  {
+    "example": "vbgyor",
+    "part1": "30",
+    "part2": ""
+  },
+  {
+    "example": "vvvvvv",
+    "part1": "35",
+    "part2": ""
+  },
+  {
+    "example": "rybryb",
+    "part1": "",
+    "part2": "32"
+  },
+  {
+    "example": "vrvbvg",
+    "part1": "",
+    "part2": "33"
+  },
+  {
+    "example": "groovyyoyo",
+    "part1": "",
+    "part2": "55"
+  },
+  {
+    "example": "roygbvroygbvroygbv",
+    "part1": "",
+    "part2": "103"
+  }
+]
