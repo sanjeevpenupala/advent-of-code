@@ -53,7 +53,7 @@ Puzzles unlock at midnight US Eastern (11 PM Central). Year and day default to t
 
    This creates `src/YYYY/dDD.py` and `tests/YYYY/dDD.json`, and asks an LLM to copy the puzzle's examples into the JSON. If that fails, the JSON is an empty template: paste the example and answers in yourself. Generating before midnight Eastern? Pass the day: `poe gen -d 5`.
 
-2. Write `parse`, `part1` and `part2` in `src/YYYY/dDD.py` (see [Solution file contract](#solution-file-contract)).
+2. Run `poe utils` to see the shared helpers you already have, then write `parse`, `part1` and `part2` in `src/YYYY/dDD.py` (see [Solution file contract](#solution-file-contract)).
 3. Test against the examples (`-p 1` or `-p 2` for one part):
 
    ```bash
@@ -82,19 +82,20 @@ Puzzles unlock at midnight US Eastern (11 PM Central). Year and day default to t
 
 List every task with `poe`. Add `--help` after a task name for its options. Bare `poe` runs each task inside the project's uv environment (it sees `uv.lock` and wraps the task in `uv run`), so you never type `uv run`.
 
-| Command                            | What it does                                                    |
-| ---------------------------------- | --------------------------------------------------------------- |
-| `poe setup`                        | Install deps, create `.env`, install git hooks                  |
-| `poe gen [-y Y] [-d D]`            | Create solution and test files; `-d 1 5` makes days 1 through 5 |
-| `poe extract [-y Y] [-d D]`        | Re-run LLM example extraction for an existing day               |
-| `poe test [-y Y] [-d D] [-p 1\|2]` | Run the examples in `tests/YYYY/dDD.json`; no input download    |
-| `poe run [-y Y] [-d D]`            | Run both parts on your real input, with timings                 |
-| `poe submit 1\|2 [-y Y] [-d D]`    | Submit an answer                                                |
-| `poe lint`                         | Ruff lint with autofix                                          |
-| `poe fmt`                          | Ruff format                                                     |
-| `poe types`                        | Type check with ty                                              |
-| `poe check`                        | Lint, format, then type check                                   |
-| `poe hooks`                        | Run every git hook on every file                                |
+| Command                            | What it does                                                      |
+| ---------------------------------- | ----------------------------------------------------------------- |
+| `poe setup`                        | Install deps, create `.env`, install git hooks                    |
+| `poe gen [-y Y] [-d D]`            | Create solution and test files; `-d 1 5` makes days 1 through 5   |
+| `poe extract [-y Y] [-d D]`        | Re-run LLM example extraction for an existing day                 |
+| `poe test [-y Y] [-d D] [-p 1\|2]` | Run the examples in `tests/YYYY/dDD.json`; no input download      |
+| `poe run [-y Y] [-d D]`            | Run both parts on your real input, with timings                   |
+| `poe submit 1\|2 [-y Y] [-d D]`    | Submit an answer                                                  |
+| `poe lint`                         | Ruff lint with autofix                                            |
+| `poe fmt`                          | Ruff format                                                       |
+| `poe types`                        | Type check with ty                                                |
+| `poe check`                        | Lint, format, then type check                                     |
+| `poe utils`                        | List the shared helpers in `src/utils.py` with one-line summaries |
+| `poe hooks`                        | Run every git hook on every file                                  |
 
 Tasks live in `pyproject.toml` under `[tool.poe.tasks.*]` ([Poe the Poet](https://poethepoet.natn.io/)). uv has no task runner of its own yet; [astral-sh/uv#5903](https://github.com/astral-sh/uv/issues/5903) tracks it. If it ships, the tasks can move.
 
@@ -122,7 +123,17 @@ def part1(grid: list[list[str]]) -> int: ...
 def part2(grid: list[list[str]], steps: int) -> int: ...
 ```
 
-Shared helpers live in `src/utils.py` and `src/type_defs.py`; import them as `from src.utils import ...`.
+## Shared helpers
+
+`src/utils.py` holds helpers shared across days, grouped under `# --- Topic ---` headers. `poe utils` prints them all; `src/type_defs.py` holds shared type aliases.
+
+When to move code into utils:
+
+- **Second use:** write a helper in the day's file first. The second time a puzzle needs it, move it to `src/utils.py` and import it in both days.
+- **Exception:** well-known AoC building blocks (grid neighbors, parsing all ints from a line, BFS, union-find) can go in utils on first use.
+- **When you move one:** put it under the right section header, give it type hints and a one-line docstring (that line is what `poe utils` shows), and run `poe test` on every day that imports it.
+
+Changing a helper can break older days that use it: check `grep -rn "<name>" src/` first.
 
 ## Test file format
 

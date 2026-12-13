@@ -152,6 +152,10 @@ args = [
     ], help = "Puzzle day" },
 ]
 
+[tool.poe.tasks.utils]
+help = "List the shared helpers in src/utils.py"
+cmd = "python scripts/list_utils.py"
+
 [tool.poe.tasks.lint]
 help = "Ruff lint with autofix"
 cmd = "ruff check --fix ."

@@ -3,6 +3,85 @@ from itertools import chain, zip_longest
 
 from src.type_defs import Grid, Pair, T, TComparable
 
+# --- Grids ---
+
+
+def out_of_bounds(row_len: int, col_len: int, row: int, col: int) -> bool:
+    """Check if a position is out of bounds for a grid of given dimensions.
+
+    Args:
+        row_len: The number of rows in the grid.
+        col_len: The number of columns in the grid.
+        row: The row index to check.
+        col: The column index to check.
+
+    Returns:
+        True if the position is out of bounds, False otherwise.
+    """
+    return not (0 <= row < row_len and 0 <= col < col_len)
+
+
+def wrap_step(
+    *,
+    value: int,
+    min_val: int,
+    max_val: int,
+    step: int = 1,
+) -> tuple[int, int]:
+    """Calculate a new value by stepping and wrapping within a range.
+
+    Steps from the current value by the specified step amount, wrapping
+    around if the result exceeds the bounds [min_val, max_val].
+
+    Args:
+        value: The current value.
+        min_val: The minimum value in the range (inclusive).
+        max_val: The maximum value in the range (inclusive).
+        step: The step amount to add. Defaults to 1.
+
+    Returns:
+        A tuple of (new_value, wrap_count) where:
+        - new_value: The new value after stepping and wrapping within the range.
+        - wrap_count: The number of times the value wrapped around the range.
+          Positive for forward wraps, negative for backward wraps.
+    """
+    range_size = max_val - min_val + 1
+    offset = value - min_val + step
+    wrap_count, remainder = divmod(offset, range_size)
+    new_val = min_val + remainder
+    return new_val, wrap_count
+
+
+def transpose(
+    grid: Grid[T],
+    fillvalue: T | None = None,
+) -> list[list[T]]:
+    """Transpose a 2D array (rows become columns and columns become rows).
+
+    Handles irregular grids by padding shorter rows with fillvalue.
+
+    Args:
+        grid: A 2D grid to transpose. Rows can have different lengths.
+        fillvalue: Value to use for missing elements when rows have different
+            lengths. Defaults to None. If None, None values are filtered out
+            from the result.
+
+    Returns:
+        A new grid where rows and columns are swapped. If fillvalue is None,
+        None values are filtered out, resulting in columns of varying lengths.
+
+    Example:
+        [[1, 2, 3], [4, 5, 6]] -> [[1, 4], [2, 5], [3, 6]]
+        [['3', '2', '1'], ['5', '4'], ['6']] ->
+        [['3', '5', '6'], ['2', '4'], ['1']]
+    """
+    if not grid:
+        return []
+    transposed = [list(col) for col in zip_longest(*grid, fillvalue=fillvalue)]
+    if fillvalue is None:
+        return [[item for item in col if item is not None] for col in transposed]
+    return transposed  # ty: ignore[invalid-explicit-return]
+
 
 class WordSearch:
     """A word search solver for finding words in a 2D grid.
@@ -118,6 +197,9 @@ class WordSearch:
         return matches
 
 
+# --- Geometry ---
+
+
 def manhattan_distance(point1: Pair[int], point2: Pair[int]) -> int:
     """Calculate the Manhattan distance between two points.
 
@@ -150,67 +232,7 @@ def euclidean_distance(point1: tuple[int, ...], point2: tuple[int, ...]) -> floa
     return sum((a - b) ** 2 for a, b in zip(point1, point2, strict=True)) ** 0.5
 
 
-def merge(iterable1: Iterable[T], iterable2: Iterable[T]) -> list[T]:
-    """Alternate elements from two iterables into a single list.
-
-    Takes elements from iterable1 and iterable2 alternately, appending
-    remaining elements from the longer iterable if the lengths differ.
-
-    Args:
-        iterable1: The first iterable to merge.
-        iterable2: The second iterable to merge.
-
-    Returns:
-        A list containing alternating elements from both iterables.
-    """
-    merged_iterable = chain.from_iterable(zip_longest(iterable1, iterable2))
-    return [item for item in merged_iterable if item is not None]
-
-
-def out_of_bounds(row_len: int, col_len: int, row: int, col: int) -> bool:
-    """Check if a position is out of bounds for a grid of given dimensions.
-
-    Args:
-        row_len: The number of rows in the grid.
-        col_len: The number of columns in the grid.
-        row: The row index to check.
-        col: The column index to check.
-
-    Returns:
-        True if the position is out of bounds, False otherwise.
-    """
-    return not (0 <= row < row_len and 0 <= col < col_len)
-
-
-def wrap_step(
-    *,
-    value: int,
-    min_val: int,
-    max_val: int,
-    step: int = 1,
-) -> tuple[int, int]:
-    """Calculate a new value by stepping and wrapping within a range.
-
-    Steps from the current value by the specified step amount, wrapping
-    around if the result exceeds the bounds [min_val, max_val].
-
-    Args:
-        value: The current value.
-        min_val: The minimum value in the range (inclusive).
-        max_val: The maximum value in the range (inclusive).
-        step: The step amount to add. Defaults to 1.
-
-    Returns:
-        A tuple of (new_value, wrap_count) where:
-        - new_value: The new value after stepping and wrapping within the range.
-        - wrap_count: The number of times the value wrapped around the range.
-          Positive for forward wraps, negative for backward wraps.
-    """
-    range_size = max_val - min_val + 1
-    offset = value - min_val + step
-    wrap_count, remainder = divmod(offset, range_size)
-    new_val = min_val + remainder
-    return new_val, wrap_count
+# --- Math ---
 
 
 def factors(number: int) -> list[int]:
@@ -239,88 +261,7 @@ def factors(number: int) -> list[int]:
     return sorted(factors_list)
 
 
-def split_string(string: str, parts: int) -> list[str]:
-    """Split `string` into `parts` substrings whose lengths differ by at most 1.
-
-    Example:
-        string = "abcdefgh", parts = 3  ->  ['abc', 'def', 'gh']
-        string = "abcdefgh", parts = 4  ->  ['ab', 'cd', 'ef', 'gh']
-
-    Args:
-        string: The string to split.
-        parts: The number of parts to split the string into.
-
-    Returns:
-        A list of substrings.
-    """
-    if parts <= 0:
-        msg = "Parts must be positive."
-        raise ValueError(msg)
-
-    base, extra = divmod(len(string), parts)
-
-    substrings: list[str] = []
-    start = 0
-
-    for part_index in range(parts):
-        size = base + (1 if part_index < extra else 0)
-        end = start + size
-        substrings.append(string[start:end])
-        start = end
-
-    return substrings
-
-
-def max_with_index(iterable: Iterable[TComparable]) -> tuple[int, TComparable]:
-    """Returns the maximum value and its index in an iterable.
-
-    Args:
-        iterable: The iterable to find the maximum value of.
-
-    Returns:
-        A tuple of (index, value) where index is the position of the maximum value.
-    """
-    max_value: TComparable | None = None
-    max_index = -1
-    for index, value in enumerate(iterable):
-        if max_value is None or value > max_value:
-            max_value = value
-            max_index = index
-    if max_value is None:
-        msg = "max_with_index() arg is an empty sequence"
-        raise ValueError(msg)
-    return (max_index, max_value)
-
-
-def transpose(
-    grid: Grid[T],
-    fillvalue: T | None = None,
-) -> list[list[T]]:
-    """Transpose a 2D array (rows become columns and columns become rows).
-
-    Handles irregular grids by padding shorter rows with fillvalue.
-
-    Args:
-        grid: A 2D grid to transpose. Rows can have different lengths.
-        fillvalue: Value to use for missing elements when rows have different
-            lengths. Defaults to None. If None, None values are filtered out
-            from the result.
-
-    Returns:
-        A new grid where rows and columns are swapped. If fillvalue is None,
-        None values are filtered out, resulting in columns of varying lengths.
-
-    Example:
-        [[1, 2, 3], [4, 5, 6]] -> [[1, 4], [2, 5], [3, 6]]
-        [['3', '2', '1'], ['5', '4'], ['6']] ->
-        [['3', '5', '6'], ['2', '4'], ['1']]
-    """
-    if not grid:
-        return []
-    transposed = [list(col) for col in zip_longest(*grid, fillvalue=fillvalue)]
-    if fillvalue is None:
-        return [[item for item in col if item is not None] for col in transposed]
-    return transposed  # ty: ignore[invalid-explicit-return]
+# --- Sequences and strings ---
 
 
 def all_same(iterable: Iterable[T], value: T | None = None) -> bool:
@@ -366,6 +307,79 @@ def all_same(iterable: Iterable[T], value: T | None = None) -> bool:
         return True
 
     return all(item == first_value for item in iterator)
+
+
+def max_with_index(iterable: Iterable[TComparable]) -> tuple[int, TComparable]:
+    """Returns the maximum value and its index in an iterable.
+
+    Args:
+        iterable: The iterable to find the maximum value of.
+
+    Returns:
+        A tuple of (index, value) where index is the position of the maximum value.
+    """
+    max_value: TComparable | None = None
+    max_index = -1
+    for index, value in enumerate(iterable):
+        if max_value is None or value > max_value:
+            max_value = value
+            max_index = index
+    if max_value is None:
+        msg = "max_with_index() arg is an empty sequence"
+        raise ValueError(msg)
+    return (max_index, max_value)
+
+
+def merge(iterable1: Iterable[T], iterable2: Iterable[T]) -> list[T]:
+    """Alternate elements from two iterables into a single list.
+
+    Takes elements from iterable1 and iterable2 alternately, appending
+    remaining elements from the longer iterable if the lengths differ.
+
+    Args:
+        iterable1: The first iterable to merge.
+        iterable2: The second iterable to merge.
+
+    Returns:
+        A list containing alternating elements from both iterables.
+    """
+    merged_iterable = chain.from_iterable(zip_longest(iterable1, iterable2))
+    return [item for item in merged_iterable if item is not None]
+
+
+def split_string(string: str, parts: int) -> list[str]:
+    """Split `string` into `parts` substrings whose lengths differ by at most 1.
+
+    Example:
+        string = "abcdefgh", parts = 3  ->  ['abc', 'def', 'gh']
+        string = "abcdefgh", parts = 4  ->  ['ab', 'cd', 'ef', 'gh']
+
+    Args:
+        string: The string to split.
+        parts: The number of parts to split the string into.
+
+    Returns:
+        A list of substrings.
+    """
+    if parts <= 0:
+        msg = "Parts must be positive."
+        raise ValueError(msg)
+
+    base, extra = divmod(len(string), parts)
+
+    substrings: list[str] = []
+    start = 0
+
+    for part_index in range(parts):
+        size = base + (1 if part_index < extra else 0)
+        end = start + size
+        substrings.append(string[start:end])
+        start = end
+
+    return substrings
+
+
+# --- Data structures ---
 
 
 class DisjointSet[TElement: Hashable]:
