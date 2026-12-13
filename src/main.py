@@ -173,11 +173,13 @@ def main() -> None:
     args = parse_args()
     year, day = args.year, args.day
     solution = load_solution(year, day)
-    data = get_data(day=day, year=year)
 
     if args.test is not None:
         run_test_mode(year, day, args.test, solution)
-    elif args.submit:
+        return
+
+    data = get_data(day=day, year=year)
+    if args.submit:
         run_submit_mode(year, day, args.submit[0], solution, data)
     else:
         run_normal_mode(solution, data)
