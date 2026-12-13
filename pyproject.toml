@@ -5,54 +5,53 @@ description = "My Advent of Code solutions"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "advent-of-code-data>=2.0.4",
-    "httpx>=0.28.1",
-    "numpy>=2.3.5",
-    "python-dotenv>=1.2.1",
+  "advent-of-code-data>=2.0.4",
+  "httpx>=0.28.1",
+  "numpy>=2.3.5",
+  "python-dotenv>=1.2.1",
 ]
 
 [dependency-groups]
-dev = [
-    "pre-commit>=4.5.0",
-    "ruff>=0.14.7",
-]
+dev = ["poethepoet>=0.49.0", "prek>=0.6.1", "ruff>=0.17.6"]
 
 [tool.ruff.lint]
 select = ["ALL"]
 ignore = [
-    # MY RULES
-    "D100",     # undocumented-public-module
-    "D101",     # undocumented-public-class
-    "D102",     # undocumented-public-method
-    "D103",     # undocumented-public-function
-    "D105",     # undocumented-magic-method
-    "D107",     # undocumented-public-init
-    "FBT001",   # boolean-type-hint-positional-argument
-    "FBT002",   # boolean-default-value-positional-argument
-    "FIX002",   # line-contains-todo
-    "INP001",   # implicit-namespace-package
-    "PLR2004",  # magic-value-comparison
-    "PLW2901",  # redefined-loop-name
-    "T201",     # print
-    "TD002",    # missing-todo-author
-    "TD003",    # missing-todo-link
+  # MY RULES
+  "COM812",  # missing-trailing-comma (conflicts with ruff format)
+  "CPY001",  # missing-copyright-notice
+  "D100",    # undocumented-public-module
+  "D101",    # undocumented-public-class
+  "D102",    # undocumented-public-method
+  "D103",    # undocumented-public-function
+  "D105",    # undocumented-magic-method
+  "D107",    # undocumented-public-init
+  "FBT001",  # boolean-type-hint-positional-argument
+  "FBT002",  # boolean-default-value-positional-argument
+  "FIX002",  # line-contains-todo
+  "INP001",  # implicit-namespace-package
+  "PLR2004", # magic-value-comparison
+  "PLW2901", # redefined-loop-name
+  "T201",    # print
+  "TD002",   # missing-todo-author
+  "TD003",   # missing-todo-link
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"main.py" = [
-    "E402", # module-import-not-at-top-of-file
+"src/main.py" = [
+  "E402", # module-import-not-at-top-of-file
 ]
 "scripts/*" = [
-    "SLF001", # private-member-access
-    "BLE001", # blind-except
-    "E402",   # module-import-not-at-top-of-file
+  "SLF001", # private-member-access
+  "BLE001", # blind-except
+  "E402",   # module-import-not-at-top-of-file
 ]
 "src/2021/*" = ["ALL"]
 "src/2022/*" = ["ALL"]
 "src/2023/*" = ["ALL"]
 "src/2024/*" = ["ALL"]
 "templates/*" = [
-    "ARG001", # unused-function-argument
+  "ARG001", # unused-function-argument
 ]
 
 [tool.ruff.format]
@@ -65,3 +64,107 @@ convention = "google"
 reportAssignmentType = "none"
 reportOptionalMemberAccess = "none"
 reportPossiblyUnboundVariable = "none"
+
+# Tasks (Poe the Poet). List them: `uv run poe`. Help for one: `uv run poe test --help`.
+# Year and day default to today in US Eastern time (puzzles unlock at midnight ET).
+
+[tool.poe.tasks.setup]
+help = "One-time setup: install deps, create .env, install git hooks"
+sequence = [
+  { cmd = "uv sync" },
+  { shell = "test -f .env || cp .env.example .env" },
+  { cmd = "prek install --install-hooks" },
+]
+
+[tool.poe.tasks.gen]
+help = "Create solution + test files (LLM fills in examples). Range: -d 1 5"
+cmd = "python scripts/generate.py ${_year:+-y ${_year}} ${_days:+-d ${_days}}"
+args = [
+  { name = "_year", options = [
+    "-y",
+    "--year",
+  ], help = "Puzzle year" },
+  { name = "_days", options = [
+    "-d",
+    "--days",
+  ], multiple = true, help = "Day, or start and end day of a range" },
+]
+
+[tool.poe.tasks.extract]
+help = "Re-run LLM example extraction for an existing day"
+cmd = "python scripts/extract_examples.py ${_year:+-y ${_year}} ${_day:+-d ${_day}}"
+args = [
+  { name = "_year", options = [
+    "-y",
+    "--year",
+  ], help = "Puzzle year" },
+  { name = "_day", options = [
+    "-d",
+    "--day",
+  ], help = "Puzzle day" },
+]
+
+[tool.poe.tasks.test]
+help = "Run the examples in tests/YYYY/dDD.json (omit -p for both parts)"
+cmd = "python -m src.main ${_year:+-y ${_year}} ${_day:+-d ${_day}} -t ${_part}"
+args = [
+  { name = "_year", options = [
+    "-y",
+    "--year",
+  ], help = "Puzzle year" },
+  { name = "_day", options = [
+    "-d",
+    "--day",
+  ], help = "Puzzle day" },
+  { name = "_part", options = [
+    "-p",
+    "--part",
+  ], type = "integer", choices = [
+    1,
+    2,
+  ], help = "Part 1 or 2" },
+]
+
+[tool.poe.tasks.run]
+help = "Run both parts on your real input"
+cmd = "python -m src.main ${_year:+-y ${_year}} ${_day:+-d ${_day}}"
+args = [
+  { name = "_year", options = [
+    "-y",
+    "--year",
+  ], help = "Puzzle year" },
+  { name = "_day", options = [
+    "-d",
+    "--day",
+  ], help = "Puzzle day" },
+]
+
+[tool.poe.tasks.submit]
+help = "Submit an answer: poe submit 1 (or 2)"
+cmd = "python -m src.main ${_year:+-y ${_year}} ${_day:+-d ${_day}} -s ${_part}"
+args = [
+  { name = "_part", positional = true, required = true, type = "integer", choices = [
+    1,
+    2,
+  ], help = "Part to submit" },
+  { name = "_year", options = [
+    "-y",
+    "--year",
+  ], help = "Puzzle year" },
+  { name = "_day", options = [
+    "-d",
+    "--day",
+  ], help = "Puzzle day" },
+]
+
+[tool.poe.tasks.lint]
+help = "Ruff lint with autofix"
+cmd = "ruff check --fix ."
+
+[tool.poe.tasks.fmt]
+help = "Ruff format"
+cmd = "ruff format ."
+
+[tool.poe.tasks.hooks]
+help = "Run every git hook on every file"
+cmd = "prek run --all-files"
