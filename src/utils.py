@@ -1,3 +1,5 @@
+"""Helpers shared across days. List them with `poe utils`."""
+
 from collections.abc import Hashable, Iterable, Sequence
 from itertools import chain, zip_longest
 

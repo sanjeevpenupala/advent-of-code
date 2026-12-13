@@ -1,3 +1,5 @@
+"""Type aliases shared across days."""
+
 from typing import Protocol, Self, TypeVar
 
 

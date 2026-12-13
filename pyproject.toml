@@ -20,10 +20,6 @@ ignore = [
     # MY RULES
     "COM812",  # missing-trailing-comma (conflicts with ruff format)
     "CPY001",  # missing-copyright-notice
-    "D100",    # undocumented-public-module
-    "D101",    # undocumented-public-class
-    "D102",    # undocumented-public-method
-    "D103",    # undocumented-public-function
     "D105",    # undocumented-magic-method
     "D107",    # undocumented-public-init
     "FBT001",  # boolean-type-hint-positional-argument
@@ -34,22 +30,36 @@ ignore = [
     "PLW2901", # redefined-loop-name
     "T201",    # print
     "TC001",   # typing-only-first-party-import: lazy annotations (3.14+) make this a micro-optimization
-    "TC002",   # typing-only-third-party-import: same
     "TC003",   # typing-only-standard-library-import: same
     "TD002",   # missing-todo-author
     "TD003",   # missing-todo-link
 ]
 
 [tool.ruff.lint.per-file-ignores]
+# Docstrings are required only in shared code (src/utils.py, src/type_defs.py):
+# `poe utils` prints each helper's docstring summary.
+"src/20*/*" = [
+    "D100", # undocumented-public-module: solutions explain themselves
+    "D101", # undocumented-public-class
+    "D102", # undocumented-public-method
+    "D103", # undocumented-public-function
+]
+"tests/*" = ["D100", "D103"]
 "src/main.py" = [
+    "D100", # undocumented-public-module: tooling, not shared code
+    "D103", # undocumented-public-function
     "E402", # module-import-not-at-top-of-file
 ]
 "scripts/*" = [
+    "D100",   # undocumented-public-module: tooling, not shared code
+    "D103",   # undocumented-public-function
     "SLF001", # private-member-access
     "BLE001", # blind-except
     "E402",   # module-import-not-at-top-of-file
 ]
 "templates/*" = [
+    "D100",   # undocumented-public-module: copied into solutions
+    "D103",   # undocumented-public-function
     "ARG001", # unused-function-argument
 ]
 
@@ -175,3 +185,7 @@ sequence = ["lint", "fmt", "types"]
 [tool.poe.tasks.hooks]
 help = "Run every git hook on every file"
 cmd = "prek run --all-files"
+
+[tool.typos.default.extend-words]
+# Words typos flags that are correct here: map each to itself.
+CPY = "CPY" # ruff rule prefix (CPY001)
