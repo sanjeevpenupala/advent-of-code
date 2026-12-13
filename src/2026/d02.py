@@ -22,7 +22,7 @@ def part2(program: str) -> int:
     red_instructions = [color for color in program if color == "r"]
     other_instructions = sorted(
         (color for color in program if color != "r"),
-        key=COLOR_TO_POSITION.__getitem__,
+        key=lambda color: COLOR_TO_POSITION[color],
         reverse=True,
     )
     return part1("".join(red_instructions + other_instructions))
