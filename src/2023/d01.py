@@ -18,34 +18,34 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (lines,), 2: (lines,)}
 
 
-def part1(data):
-    sum = 0
+def part1(data: list[str]) -> int:
+    total = 0
     for line in data:
         nums = re.findall(r"\d", line)
-        sum += int(nums[0] + nums[-1])
-    return sum
+        total += int(nums[0] + nums[-1])
+    return total
 
 
-def part2(data):
-    sum = 0
+def part2(data: list[str]) -> int:
+    total = 0
     for line in data:
         line = line.strip()
-        pos = []
+        pos: list[tuple[str, int]] = []
 
         # Add all numbers to a list of tuples (number, position)
         # First, add all number words and their positions to the list
-        for key in WORD_TO_NUM:
-            for match in re.finditer(key, line):
-                pos.append((WORD_TO_NUM[key], match.span()[0]))
+        for key, value in WORD_TO_NUM.items():
+            pos.extend((value, match.span()[0]) for match in re.finditer(key, line))
 
         # Next, add all numbers and their positions to the list
-        for match in re.finditer(r"\d", line):
-            pos.append((match.group(), match.span()[0]))
+        pos.extend(
+            (match.group(), match.span()[0]) for match in re.finditer(r"\d", line)
+        )
 
         # Sort the list by position
         pos.sort(key=lambda x: x[1])
 
         # Add the first and last numbers to the sum
-        sum += int(pos[0][0] + pos[-1][0])
+        total += int(pos[0][0] + pos[-1][0])
 
-    return sum
+    return total

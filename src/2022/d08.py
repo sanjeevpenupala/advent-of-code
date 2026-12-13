@@ -9,7 +9,9 @@ def parse(data: str) -> dict[int, tuple]:
     }
 
 
-def visible(t_map, trans_t_map, i, j):
+def visible(
+    t_map: list[str], trans_t_map: list[tuple[str, ...]], i: int, j: int
+) -> bool:
     max_up_tree = max(map(int, trans_t_map[j][:i]))
     max_down_tree = max(map(int, trans_t_map[j][i + 1 :]))
     max_left_tree = max(map(int, t_map[i][:j]))
@@ -22,8 +24,12 @@ def visible(t_map, trans_t_map, i, j):
     )
 
 
-def part1(t_map, trans_t_map, visible_trees):
-    def visible(t_map, trans_t_map, i, j):
+def part1(
+    t_map: list[str], trans_t_map: list[tuple[str, ...]], visible_trees: int
+) -> int:
+    def visible(
+        t_map: list[str], trans_t_map: list[tuple[str, ...]], i: int, j: int
+    ) -> bool:
         max_up_tree = max(map(int, trans_t_map[j][:i]))
         max_down_tree = max(map(int, trans_t_map[j][i + 1 :]))
         max_left_tree = max(map(int, t_map[i][:j]))
@@ -41,14 +47,16 @@ def part1(t_map, trans_t_map, visible_trees):
     return visible_trees
 
 
-def part2(t_map, trans_t_map, visible_trees):
-    def block_index(tree_row, tree_h):
+def part2(
+    t_map: list[str], _trans_t_map: list[tuple[str, ...]], _visible_trees: int
+) -> int:
+    def block_index(tree_row: str, tree_h: str) -> int:
         for i, tree in enumerate(tree_row):
             if tree >= tree_h:
                 return i + 1
         return i + 1
 
-    def scenic_score(t_map, trans_t_map, i, j):
+    def scenic_score(t_map: list[str], trans_t_map: list[str], i: int, j: int) -> int:
         tree_h = t_map[i][j]
         up_view = block_index(trans_t_map[j][:i][::-1], tree_h)
         down_view = block_index(trans_t_map[j][i + 1 :], tree_h)

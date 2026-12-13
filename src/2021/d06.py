@@ -2,13 +2,12 @@ from collections import Counter
 
 
 def parse(data: str) -> dict[int, tuple]:
-    fishes = data.strip().split(",")
-    fishes = list(map(int, fishes))
+    fishes = list(map(int, data.strip().split(",")))
     return {1: (fishes,), 2: (fishes,)}
 
 
-def part1(fishes):
-    for day in range(80):
+def part1(fishes: list[int]) -> int:
+    for _ in range(80):
         for idx, fish in enumerate(fishes):
             if fish == 0:
                 fishes[idx] = 7
@@ -17,14 +16,16 @@ def part1(fishes):
     return len(fishes)
 
 
-def part2(fishes):
+def part2(fishes: list[int]) -> int:
     timers = Counter(dict.fromkeys(range(10), 0))
-    fishes = Counter(fishes)
-    fishes.update(timers)
+    fish_counts = Counter(fishes)
+    fish_counts.update(timers)
 
-    for day in range(256):
-        fishes[7] += fishes.get(0, 0)
-        fishes[9] += fishes.get(0, 0)
-        fishes = {fish: fishes.get(fish + 1, 0) for fish in fishes}
+    for _ in range(256):
+        fish_counts[7] += fish_counts.get(0, 0)
+        fish_counts[9] += fish_counts.get(0, 0)
+        fish_counts = Counter(
+            {fish: fish_counts.get(fish + 1, 0) for fish in fish_counts}
+        )
 
-    return sum(fishes.values())
+    return sum(fish_counts.values())

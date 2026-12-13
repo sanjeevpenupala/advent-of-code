@@ -18,11 +18,11 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (sections[1],), 2: (sections[1],)}
 
 
-def part1(data):
+def part1(data: str) -> str:
     for line in data:
         # match the line and group the numbers: "move 2 from 4 to 6"
         match = re.match(r"move (\d+) from (\d+) to (\d+)", line)
-        assert match
+        assert match  # noqa: S101
         crates = int(match.group(1))
         from_stack, to_stack = int(match.group(2)) - 1, int(match.group(3)) - 1
 
@@ -32,10 +32,10 @@ def part1(data):
     return "".join([stack[-1] for stack in stacks])
 
 
-def part2(data):
+def part2(data: str) -> str:
     for line in data:
         match = re.match(r"move (\d+) from (\d+) to (\d+)", line)
-        assert match
+        assert match  # noqa: S101
         crates = int(match.group(1))
         from_stack, to_stack = int(match.group(2)) - 1, int(match.group(3)) - 1
 

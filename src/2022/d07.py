@@ -16,8 +16,8 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (lines,), 2: (lines,)}
 
 
-def part1(data):
-    def get_dir_size(curr_dir):
+def part1(data: list[str]) -> int:  # noqa: C901
+    def get_dir_size(curr_dir: str) -> int:
         dir_size = 0
 
         if dir_info[curr_dir]["files"]:
@@ -38,23 +38,23 @@ def part1(data):
         cwd_str = "/".join(cwd)
 
         if match := CD.match(line):
-            dir = match[1]
-            if dir == "..":
+            dir_name = match[1]
+            if dir_name == "..":
                 cwd.pop()
             else:
-                cwd.append(dir)
+                cwd.append(dir_name)
         elif match := FILE.match(line):
             file_size, file_name = match.group(1, 2)
             dir_info[cwd_str]["files"].append((file_size, file_name))
         elif match := DIR.match(line):
-            nested_dir_path = "/".join(cwd + [match[1]])
+            nested_dir_path = "/".join([*cwd, match[1]])
             dir_info[cwd_str]["dirs"].append(nested_dir_path)
     get_dir_size("/")
     return sum(dirs_under_100000)
 
 
-def part2(data):
-    def get_dir_size(curr_dir):
+def part2(data: list[str]) -> int | None:  # noqa: C901
+    def get_dir_size(curr_dir: str) -> int:
         dir_size = 0
 
         if dir_info[curr_dir]["files"]:
@@ -73,16 +73,16 @@ def part2(data):
         cwd_str = "/".join(cwd)
 
         if match := CD.match(line):
-            dir = match[1]
-            if dir == "..":
+            dir_name = match[1]
+            if dir_name == "..":
                 cwd.pop()
             else:
-                cwd.append(dir)
+                cwd.append(dir_name)
         elif match := FILE.match(line):
             file_size, file_name = match.group(1, 2)
             dir_info[cwd_str]["files"].append((file_size, file_name))
         elif match := DIR.match(line):
-            nested_dir_path = "/".join(cwd + [match[1]])
+            nested_dir_path = "/".join([*cwd, match[1]])
             dir_info[cwd_str]["dirs"].append(nested_dir_path)
 
     total_space = 70_000_000
@@ -93,3 +93,4 @@ def part2(data):
     for dir_size in sorted(dir_sizes):
         if needed_space <= dir_size:
             return dir_size
+    return None

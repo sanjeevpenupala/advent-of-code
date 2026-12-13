@@ -46,10 +46,6 @@ ignore = [
   "BLE001", # blind-except
   "E402",   # module-import-not-at-top-of-file
 ]
-"src/2021/*" = ["ALL"]
-"src/2022/*" = ["ALL"]
-"src/2023/*" = ["ALL"]
-"src/2024/*" = ["ALL"]
 "templates/*" = [
   "ARG001", # unused-function-argument
 ]

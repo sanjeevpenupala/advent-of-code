@@ -7,17 +7,13 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (games,), 2: (games,)}
 
 
-def check(cubes):
+def check(cubes: dict[str, int]) -> bool:
     max_cube_count = {"red": 12, "green": 13, "blue": 14}
 
-    for color, count in cubes.items():
-        if count > max_cube_count[color]:
-            return False
-
-    return True
+    return all(count <= max_cube_count[color] for color, count in cubes.items())
 
 
-def part1(data):
+def part1(data: list[str]) -> int:
     id_sum = 0
 
     for line in data:
@@ -27,8 +23,8 @@ def part1(data):
         game_id = int(game.split(" ")[1])
         sets = sets.split("; ")
 
-        for set in sets:
-            cubes = set.split(", ")
+        for game_set in sets:
+            cubes = game_set.split(", ")
             for cube in cubes:
                 count, color = cube.split(" ")
                 max_color_cubes[color] = max(max_color_cubes[color], int(count))
@@ -39,18 +35,17 @@ def part1(data):
     return id_sum
 
 
-def part2(data):
+def part2(data: list[str]) -> int:
     sum_of_powers = 0
 
     for line in data:
         max_color_cubes = defaultdict(int)
 
-        game, sets = line.strip().split(": ")
-        game_id = int(game.split(" ")[1])
+        _, sets = line.strip().split(": ")
         sets = sets.split("; ")
 
-        for set in sets:
-            cubes = set.split(", ")
+        for game_set in sets:
+            cubes = game_set.split(", ")
             for cube in cubes:
                 count, color = cube.split(" ")
                 max_color_cubes[color] = max(max_color_cubes[color], int(count))

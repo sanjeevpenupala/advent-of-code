@@ -1,48 +1,53 @@
 import re
+from collections.abc import Iterator
 from itertools import permutations
+from typing import Literal
 
-rotations = permutations(["x", "y", "z", "-x", "-y", "-z"], 3)
 rotations = [
-    rotation for rotation in rotations if len(set(axis[-1] for axis in rotation)) == 3
+    rotation
+    for rotation in permutations(["x", "y", "z", "-x", "-y", "-z"], 3)
+    if len({axis[-1] for axis in rotation}) == 3
 ]
+
+Vec = tuple[int, ...]
 
 
 def parse(data: str) -> dict[int, tuple]:
     scanners = data.split("\n\n")
-    scanner_data = {}
+    scanner_data: dict[int, list[Vec]] = {}
 
     for scanner in scanners:
         lines = scanner.splitlines()
         match = re.search(r"--- scanner (\d+) ---", lines[0])
-        assert match is not None
+        assert match is not None  # noqa: S101
         s_num = int(match[1])
 
         scanner_data[s_num] = []
         for line in lines[1:]:
-            coords = eval(line)
+            coords = tuple(int(val) for val in line.split(","))
             scanner_data[s_num].append(coords)
 
     return {1: (scanner_data,), 2: (scanner_data,)}
 
 
-def manhattan_distance(c1, c2):
+def manhattan_distance(c1: Vec, c2: Vec) -> int:
     return sum(abs(x) for x in tuple(x2 - x1 for x1, x2 in zip(c1, c2, strict=False)))
 
 
-def convertCoords(loc, coords):
+def convert_coords(loc: Vec, coords: list[Vec]) -> list[Vec]:
     return [
         tuple(x1 + x2 for x1, x2 in zip(loc, coord, strict=False)) for coord in coords
     ]
 
 
-def slopes_and_distances(coords):
-    def slope(c1, c2):
+def slopes_and_distances(coords: list[Vec]) -> dict[tuple[Vec, float], tuple[Vec, Vec]]:
+    def slope(c1: Vec, c2: Vec) -> Vec:
         return tuple(x2 - x1 for x1, x2 in zip(c1, c2, strict=False))
 
-    def distance(c1, c2):
+    def distance(c1: Vec, c2: Vec) -> float:
         return sum((x2 - x1) ** 2 for x1, x2 in zip(c1, c2, strict=False)) ** 0.5
 
-    sads = {}
+    sads: dict[tuple[Vec, float], tuple[Vec, Vec]] = {}
     for c1 in coords:
         for c2 in coords:
             if c1 == c2:
@@ -53,28 +58,33 @@ def slopes_and_distances(coords):
     return sads
 
 
-def find_overlap(s1_sads, s2_sads):
-    overlap_beacons = {}
+def find_overlap(
+    s1_sads: dict[tuple[Vec, float], tuple[Vec, Vec]],
+    s2_sads: dict[tuple[Vec, float], tuple[Vec, Vec]],
+) -> Vec | Literal[False]:
+    overlap_beacons: dict[Vec, Vec] = {}
 
-    for sad in s2_sads:
+    for sad, s2_pair in s2_sads.items():
         if len(overlap_beacons) >= 12:
-            s1c, s2c = list(overlap_beacons.items())[0]
+            s1c, s2c = next(iter(overlap_beacons.items()))
             return tuple(x1 - x2 for x1, x2 in zip(s1c, s2c, strict=False))
         if sad in s1_sads:
-            overlap_beacons.update(zip(s1_sads[sad], s2_sads[sad], strict=False))
+            overlap_beacons.update(zip(s1_sads[sad], s2_pair, strict=False))
 
     return False
 
 
-def rotate(coords):
+def rotate(coords: list[Vec]) -> Iterator[list[Vec]]:
     for rotation in rotations:
         yield [
-            (eval(rotation[0]), eval(rotation[1]), eval(rotation[2]))
+            (eval(rotation[0]), eval(rotation[1]), eval(rotation[2]))  # noqa: S307
             for x, y, z in coords
         ]
 
 
-def assemble_map(beacons, scanner_locs, scanners):
+def assemble_map(
+    beacons: set[Vec], scanner_locs: dict[int, Vec], scanners: dict[int, list[Vec]]
+) -> None:
     for s1 in range(len(scanners)):
         if s1 not in scanner_locs:
             continue
@@ -88,7 +98,7 @@ def assemble_map(beacons, scanner_locs, scanners):
             for s2_coords in rotate(scanners[s2]):
                 s2_sads = slopes_and_distances(s2_coords)
                 if s2_loc := find_overlap(s1_sads, s2_sads):
-                    new_coords = convertCoords(s2_loc, s2_coords)
+                    new_coords = convert_coords(s2_loc, s2_coords)
                     if len(beacons & set(new_coords)) < 12:
                         continue
 
@@ -97,9 +107,9 @@ def assemble_map(beacons, scanner_locs, scanners):
                     break
 
 
-def part1(scanners):
+def part1(scanners: dict[int, list[Vec]]) -> int:
     beacons = set(scanners[0])
-    scanner_locs = {0: (0, 0)}
+    scanner_locs: dict[int, Vec] = {0: (0, 0)}
 
     while len(scanner_locs) < len(scanners):
         assemble_map(beacons, scanner_locs, scanners)
@@ -107,9 +117,9 @@ def part1(scanners):
     return len(beacons)
 
 
-def part2(scanners):
+def part2(scanners: dict[int, list[Vec]]) -> int:
     beacons = set(scanners[0])
-    scanner_locs = {0: (0, 0)}
+    scanner_locs: dict[int, Vec] = {0: (0, 0)}
 
     while len(scanner_locs) < len(scanners):
         assemble_map(beacons, scanner_locs, scanners)

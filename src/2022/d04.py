@@ -3,7 +3,7 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (lines,), 2: (lines,)}
 
 
-def part1(data):
+def part1(data: list[str]) -> int:
     complete_overlap_pairs = 0
     for line in data:
         elf1, elf2 = line.strip().split(",")
@@ -11,11 +11,11 @@ def part1(data):
         elf2 = tuple(map(int, elf2.split("-")))
 
         overlap = (max(elf1[0], elf2[0]), min(elf1[1], elf2[1]))
-        complete_overlap_pairs += overlap == elf1 or overlap == elf2
+        complete_overlap_pairs += overlap in (elf1, elf2)
     return complete_overlap_pairs
 
 
-def part2(data):
+def part2(data: list[str]) -> int:
     overlap_pairs = 0
     for line in data:
         elf1, elf2 = line.strip().split(",")

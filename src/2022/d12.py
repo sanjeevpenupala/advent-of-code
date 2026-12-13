@@ -1,4 +1,5 @@
 from collections import deque
+from typing import Any
 
 
 def parse(data: str) -> dict[int, tuple]:
@@ -6,7 +7,7 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (lines,), 2: (lines,)}
 
 
-def elevation(letter):
+def elevation(letter: str) -> int:
     if letter == "S":
         return ord("a")
     if letter == "E":
@@ -14,7 +15,9 @@ def elevation(letter):
     return ord(letter)
 
 
-def get_successors(height_map, state_x, state_y):
+def get_successors(
+    height_map: list[str], state_x: int, state_y: int
+) -> list[tuple[int, int]]:
     curr_elevation = elevation(height_map[state_x][state_y])
 
     all_successors = [
@@ -23,19 +26,18 @@ def get_successors(height_map, state_x, state_y):
         (state_x + 1, state_y),
         (state_x - 1, state_y),
     ]
-    valid_successors = [
+    return [
         succ
         for succ in all_successors
         if 0 <= succ[0] < len(height_map)
         and 0 <= succ[1] < len(height_map[0])
         and elevation(height_map[succ[0]][succ[1]]) - curr_elevation <= 1
     ]
-    return valid_successors
 
 
-def part1(height_map):
-    def BFS(height_map, start_state):
-        start = {"state": start_state, "cost": 0}
+def part1(height_map: list[str]) -> float:
+    def bfs(height_map: list[str], start_state: tuple[int, int]) -> float:
+        start: dict[str, Any] = {"state": start_state, "cost": 0}
 
         fringe, visited = deque(), set()
         fringe.append(start)
@@ -65,12 +67,12 @@ def part1(height_map):
                 start_state = (ri, ci)
                 break
 
-    return BFS(height_map, start_state)
+    return bfs(height_map, start_state)
 
 
-def part2(height_map):
-    def BFS(height_map, start_state):
-        start = {"state": start_state, "cost": 0}
+def part2(height_map: list[str]) -> float:
+    def bfs(height_map: list[str], start_state: tuple[int, int]) -> float:
+        start: dict[str, Any] = {"state": start_state, "cost": 0}
 
         fringe, visited = deque(), set()
         fringe.append(start)
@@ -100,4 +102,4 @@ def part2(height_map):
                 start_state = (ri, ci)
                 break
 
-    return BFS(height_map, start_state)
+    return bfs(height_map, start_state)

@@ -94,33 +94,31 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (lines,), 2: (lines,)}
 
 
-def calculate(num1, op, num2):
+def calculate(num1: int, op: str, num2: int) -> int:
     if op == "+":
         return num1 + num2
     if op == "*":
         return num1 * num2
     if op == "**":
         return num1**num2
-    return "Invalid operator"
+    raise ValueError(op)
 
 
-def part1(data):
+def part1(_data: list[str]) -> int:
     for _ in range(20):
-        for monkey_num in monkeys:
-            for item in monkeys[monkey_num]["items"]:
-                worry_level = calculate(
-                    item, monkeys[monkey_num]["op"], monkeys[monkey_num]["op_num"]
-                )
+        for monkey in monkeys.values():
+            for item in monkey["items"]:
+                worry_level = calculate(item, monkey["op"], monkey["op_num"])
                 worry_level = worry_level // 3
 
-                if worry_level % monkeys[monkey_num]["d_test"] == 0:
-                    new_monkey_owner = monkeys[monkey_num]["t_monkey"]
+                if worry_level % monkey["d_test"] == 0:
+                    new_monkey_owner = monkey["t_monkey"]
                 else:
-                    new_monkey_owner = monkeys[monkey_num]["f_monkey"]
+                    new_monkey_owner = monkey["f_monkey"]
                 monkeys[new_monkey_owner]["items"].append(worry_level)
 
-            monkeys[monkey_num]["inspect_count"] += len(monkeys[monkey_num]["items"])
-            monkeys[monkey_num]["items"] = []
+            monkey["inspect_count"] += len(monkey["items"])
+            monkey["items"] = []
 
     top_inspection_counts = sorted(
         [monkeys[monkey_num]["inspect_count"] for monkey_num in monkeys], reverse=True
@@ -128,23 +126,21 @@ def part1(data):
     return top_inspection_counts[0] * top_inspection_counts[1]
 
 
-def part2(data):
+def part2(_data: list[str]) -> int:
     for _ in range(10000):
-        for monkey_num in monkeys:
-            for item in monkeys[monkey_num]["items"]:
-                worry_level = calculate(
-                    item, monkeys[monkey_num]["op"], monkeys[monkey_num]["op_num"]
-                )
+        for monkey in monkeys.values():
+            for item in monkey["items"]:
+                worry_level = calculate(item, monkey["op"], monkey["op_num"])
                 worry_level = worry_level % LCM
 
-                if worry_level % monkeys[monkey_num]["d_test"] == 0:
-                    new_monkey_owner = monkeys[monkey_num]["t_monkey"]
+                if worry_level % monkey["d_test"] == 0:
+                    new_monkey_owner = monkey["t_monkey"]
                 else:
-                    new_monkey_owner = monkeys[monkey_num]["f_monkey"]
+                    new_monkey_owner = monkey["f_monkey"]
                 monkeys[new_monkey_owner]["items"].append(worry_level)
 
-            monkeys[monkey_num]["inspect_count"] += len(monkeys[monkey_num]["items"])
-            monkeys[monkey_num]["items"] = []
+            monkey["inspect_count"] += len(monkey["items"])
+            monkey["items"] = []
 
     top_inspection_counts = sorted(
         [monkeys[monkey_num]["inspect_count"] for monkey_num in monkeys], reverse=True

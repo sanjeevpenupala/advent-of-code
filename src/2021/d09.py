@@ -6,34 +6,37 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (hmap,), 2: (hmap,)}
 
 
-def checkLowPoint(hmap, row, col):
+def check_low_point(hmap: list[list[int]], row: int, col: int) -> bool:
     point = hmap[row][col]
     row_size, col_size = len(hmap), len(hmap[0])
 
-    upPoint = hmap[row - 1][col] if row - 1 >= 0 else 10
-    leftPoint = hmap[row][col - 1] if col - 1 >= 0 else 10
-    rightPoint = hmap[row][col + 1] if col + 1 < col_size else 10
-    downPoint = hmap[row + 1][col] if row + 1 < row_size else 10
+    up_point = hmap[row - 1][col] if row - 1 >= 0 else 10
+    left_point = hmap[row][col - 1] if col - 1 >= 0 else 10
+    right_point = hmap[row][col + 1] if col + 1 < col_size else 10
+    down_point = hmap[row + 1][col] if row + 1 < row_size else 10
 
     return all(
-        point < adjPoint for adjPoint in [upPoint, leftPoint, rightPoint, downPoint]
+        point < adj_point
+        for adj_point in [up_point, left_point, right_point, down_point]
     )
 
 
-def part1(hmap):
-    low_points = []
+def part1(hmap: list[list[int]]) -> int:
     row_size, col_size = len(hmap), len(hmap[0])
-
-    for row in range(row_size):
-        for col in range(col_size):
-            if checkLowPoint(hmap, row, col):
-                low_points.append(hmap[row][col])
+    low_points = [
+        hmap[row][col]
+        for row in range(row_size)
+        for col in range(col_size)
+        if check_low_point(hmap, row, col)
+    ]
 
     return sum(low_point + 1 for low_point in low_points)
 
 
-def part2(hmap):
-    def findBasinSize(hmap, row, col, visited):
+def part2(hmap: list[list[int]]) -> int:
+    def find_basin_size(
+        hmap: list[list[int]], row: int, col: int, visited: set[tuple[int, int]]
+    ) -> int:
         if (
             not 0 <= row < len(hmap)
             or not 0 <= col < len(hmap[0])
@@ -44,23 +47,25 @@ def part2(hmap):
 
         visited.add((row, col))
         return (
-            findBasinSize(hmap, row - 1, col, visited)
-            + findBasinSize(hmap, row + 1, col, visited)
-            + findBasinSize(hmap, row, col - 1, visited)
-            + findBasinSize(hmap, row, col + 1, visited)
+            find_basin_size(hmap, row - 1, col, visited)
+            + find_basin_size(hmap, row + 1, col, visited)
+            + find_basin_size(hmap, row, col - 1, visited)
+            + find_basin_size(hmap, row, col + 1, visited)
             + 1
         )
 
     # Find low points
-    low_points = []
     row_size, col_size = len(hmap), len(hmap[0])
-    for row in range(row_size):
-        for col in range(col_size):
-            if checkLowPoint(hmap, row, col):
-                low_points.append((row, col))
+    low_points = [
+        (row, col)
+        for row in range(row_size)
+        for col in range(col_size)
+        if check_low_point(hmap, row, col)
+    ]
 
     # Find basin sizes
     top_three_basins = sorted(
-        [findBasinSize(hmap, row, col, set()) for row, col in low_points], reverse=True
+        [find_basin_size(hmap, row, col, set()) for row, col in low_points],
+        reverse=True,
     )[:3]
     return math.prod(top_three_basins)

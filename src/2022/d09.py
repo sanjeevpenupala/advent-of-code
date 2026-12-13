@@ -3,11 +3,17 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (lines,), 2: (lines,)}
 
 
-def part1(data):
-    def gap(head, tail):
+def part1(data: list[str]) -> int:  # noqa: C901
+    def gap(head: list[int], tail: list[int]) -> bool:
         return abs(tail[0] - head[0]) >= 2 or abs(tail[1] - head[1]) >= 2
 
-    def move(direction, distance, head, tail, tail_positions):
+    def move(
+        direction: str,
+        distance: int,
+        head: list[int],
+        tail: list[int],
+        tail_positions: set[tuple[int, ...]],
+    ) -> None:
         for _ in range(distance):
             match direction:
                 case "U":
@@ -31,7 +37,7 @@ def part1(data):
 
     head = [0, 0]
     tail = [0, 0]
-    tail_positions = set()
+    tail_positions: set[tuple[int, ...]] = set()
 
     for line in data:
         line = line.strip().split()
@@ -41,11 +47,11 @@ def part1(data):
     return len(tail_positions)
 
 
-def part2(data):
-    def gap(knot1, knot2):
+def part2(data: list[str]) -> int:  # noqa: C901
+    def gap(knot1: list[int], knot2: list[int]) -> bool:
         return abs(knot2[0] - knot1[0]) >= 2 or abs(knot2[1] - knot1[1]) >= 2
 
-    def update_other_knots(knots):
+    def update_other_knots(knots: list[list[int]]) -> None:  # noqa: C901
         for i in range(1, len(knots)):
             if not gap(knots[i - 1], knots[i]):
                 break
@@ -72,7 +78,12 @@ def part2(data):
                 case (2, _):  # right
                     knots[i][0], knots[i][1] = knots[i - 1][0] + 1, knots[i - 1][1]
 
-    def move(direction, distance, knots, tail_positions):
+    def move(
+        direction: str,
+        distance: int,
+        knots: list[list[int]],
+        tail_positions: set[tuple[int, ...]],
+    ) -> None:
         head = knots[0]
         tail = knots[-1]
 
@@ -91,7 +102,7 @@ def part2(data):
             tail_positions.add(tuple(tail))
 
     knots = [[0, 0] for _ in range(10)]
-    tail_positions = set()
+    tail_positions: set[tuple[int, ...]] = set()
 
     for line in data:
         line = line.strip().split()

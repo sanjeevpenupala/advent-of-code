@@ -12,9 +12,9 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (elfs_cals,), 2: (elfs_cals,)}
 
 
-def part1(elfs_cals):
+def part1(elfs_cals: list[int]) -> int:
     return max(elfs_cals)
 
 
-def part2(elfs_cals):
+def part2(elfs_cals: list[int]) -> int:
     return sum(sorted(elfs_cals, reverse=True)[:3])

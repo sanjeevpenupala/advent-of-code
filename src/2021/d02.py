@@ -1,9 +1,9 @@
-def parse(data) -> dict[int, tuple]:
-    data = data.splitlines()
-    return {1: (data,), 2: (data,)}
+def parse(data: str) -> dict[int, tuple]:
+    commands = data.splitlines()
+    return {1: (commands,), 2: (commands,)}
 
 
-def part1(commands):
+def part1(commands: list[str]) -> int:
     position = {"horizontal": 0, "depth": 0}
     for command in commands:
         direction, units = command.split()
@@ -17,7 +17,7 @@ def part1(commands):
     return position["horizontal"] * position["depth"]
 
 
-def part2(commands):
+def part2(commands: list[str]) -> int:
     position = {"horizontal": 0, "depth": 0, "aim": 0}
     for command in commands:
         direction, units = command.split()

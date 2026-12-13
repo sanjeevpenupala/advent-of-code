@@ -1,7 +1,13 @@
-def parse(data: str) -> dict[int, tuple]:
-    coords, folds = set(), []
+from pathlib import Path
 
-    for line in data.split("\n\n")[0].splitlines():
+from src.type_defs import Coord2D
+
+
+def parse(data: str) -> dict[int, tuple]:
+    coords: set[Coord2D] = set()
+    folds: list[tuple[str, int]] = []
+
+    for line in data.split("\n\n", maxsplit=1)[0].splitlines():
         x_coord, y_coord = line.split(",")
         coords.add((int(x_coord), int(y_coord)))
 
@@ -13,7 +19,7 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (coords, folds), 2: (coords, folds)}
 
 
-def part1(coords, folds):
+def part1(coords: set[Coord2D], folds: list[tuple[str, int]]) -> int:
     axis, loc = folds[0]
     temp_coords = coords.copy()
 
@@ -34,7 +40,7 @@ def part1(coords, folds):
     return len(coords)
 
 
-def part2(coords, folds):
+def part2(coords: set[Coord2D], folds: list[tuple[str, int]]) -> None:
     for fold in folds:
         axis, loc = fold
         temp_coords = coords.copy()
@@ -56,6 +62,6 @@ def part2(coords, folds):
 
     # Used Desmos to graphically find the 'code'
     # Code was: PZEHRAER
-    with open("final_coords.txt", "w") as f:
+    with Path("final_coords.txt").open("w") as f:
         for x, y in coords:
             f.write(f"({x}, {-y})\n")

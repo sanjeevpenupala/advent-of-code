@@ -7,22 +7,22 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (algorithm, input_image), 2: (algorithm, input_image)}
 
 
-def print_image(image):
+def print_image(image: list[str]) -> None:
     for row in image:
         for pixel in row:
             print(pixel, end="")
         print()
 
 
-def trim_image(image, remove_padding):
+def trim_image(image: list[str], remove_padding: int) -> list[str]:
     image = image[remove_padding:]
     image = image[:-remove_padding]
     image = [row[remove_padding:-remove_padding] for row in image]
-    return image
+    return image  # noqa: RET504
 
 
-def pixel_enhancement(image, row_idx, col_idx, algorithm):
-    nine_pixels = []
+def pixel_enhancement(image: list[str], row_idx: int, col_idx: int, algo: str) -> str:
+    nine_pixels: list[str] | str = []
     nine_pixels.append(image[row_idx - 1][col_idx - 1 : col_idx + 2])
     nine_pixels.append(image[row_idx][col_idx - 1 : col_idx + 2])
     nine_pixels.append(image[row_idx + 1][col_idx - 1 : col_idx + 2])
@@ -31,15 +31,15 @@ def pixel_enhancement(image, row_idx, col_idx, algorithm):
     binary_num = "".join("1" if pixel == "#" else "0" for pixel in nine_pixels)
     output_pixel_idx = int(binary_num, 2)
 
-    return algorithm[output_pixel_idx]
+    return algo[output_pixel_idx]
 
 
-def image_enhancement(input_image, algorithm):
-    output_image = ["." * len(input_image[0]) for _ in range(len(input_image))]
+def image_enhancement(input_image: list[str], algorithm: str) -> list[str]:
+    output_image = [str("." * len(input_image[0])) for _ in range(len(input_image))]
 
     start = 1
     for row_idx in range(start, len(output_image) - start):
-        new_pixel_row = []
+        new_pixel_row: list[str] = []
         for col_idx in range(start, len(output_image) - start):
             output_pixel = pixel_enhancement(input_image, row_idx, col_idx, algorithm)
             new_pixel_row.append(output_pixel)
@@ -48,14 +48,14 @@ def image_enhancement(input_image, algorithm):
     return output_image
 
 
-def add_image_padding(image, padding):
+def add_image_padding(image: list[str], padding: int) -> list[str]:
     top_padding = ["." * (len(image[0]) + padding * 2) for _ in range(padding)]
     side_padding = ["".join(["." * padding, row, "." * padding]) for row in image]
     bottom_padding = ["." * (len(image[0]) + padding * 2) for _ in range(padding)]
     return top_padding + side_padding + bottom_padding
 
 
-def enhance(input_image, algorithm, steps):
+def enhance(input_image: list[str], algorithm: str, steps: int) -> int:
     padding = len(input_image)
     input_image = add_image_padding(input_image, padding)
 
@@ -68,9 +68,9 @@ def enhance(input_image, algorithm, steps):
     return sum(1 for row in output_image for pixel in row if pixel == "#")
 
 
-def part1(input_image, algorithm):
+def part1(input_image: list[str], algorithm: str) -> int:
     return enhance(input_image, algorithm, 2)
 
 
-def part2(input_image, algorithm):
+def part2(input_image: list[str], algorithm: str) -> int:
     return enhance(input_image, algorithm, 50)

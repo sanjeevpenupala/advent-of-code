@@ -9,7 +9,7 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (lines,), 2: (lines,)}
 
 
-def part1(data):
+def part1(data: list[str]) -> int:
     x = 1
     signal_strengths = []
     cycle_num = 0
@@ -31,7 +31,7 @@ def part1(data):
     return sum(signal_strengths)
 
 
-def part2(data):
+def part2(data: list[str]) -> str:
     x = 1
     crt = [""] * (40 * 6)
     cycle_num = 0

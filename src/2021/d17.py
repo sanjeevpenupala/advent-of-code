@@ -5,7 +5,7 @@ def parse(data: str) -> dict[int, tuple]:
     target_area = data.strip()
     x_match = re.search(r"x=(-?\d+)..(-?\d+)", target_area)
     y_match = re.search(r"y=(-?\d+)..(-?\d+)", target_area)
-    assert x_match is not None and y_match is not None
+    assert x_match is not None and y_match is not None  # noqa: S101, PT018
     xf_min, xf_max, yf_min, yf_max = (
         int(x_match[1]),
         int(x_match[2]),
@@ -15,14 +15,14 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (yf_min,), 2: (xf_min, xf_max, yf_min, yf_max)}
 
 
-def part1(yf_min):
+def part1(yf_min: int) -> int:
     vy = abs(yf_min) - 1
     h_max = ((vy + 0.5) ** 2) / 2
     return round(h_max)
 
 
-def part2(xf_min, xf_max, yf_min, yf_max):
-    def hits_target(vx, vy):
+def part2(xf_min: int, xf_max: int, yf_min: int, yf_max: int) -> int:
+    def hits_target(vx: int, vy: int) -> bool:
         x = y = 0
         while True:
             # breaking conditions

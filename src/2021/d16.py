@@ -1,16 +1,18 @@
 import math
 
+PacketInfo = dict[str, int]
+
 
 def parse(data: str) -> dict[int, tuple]:
-    def hexToBin(hexadecimal):
-        return bin(int(hexadecimal, 16))[2:].zfill(len(hexadecimal) * 4)
+    def hex_to_bin(hexadecimal: str) -> str:
+        return f"{int(hexadecimal, 16):b}".zfill(len(hexadecimal) * 4)
 
-    data = hexToBin(data.strip())
-    return {1: (data,), 2: (data,)}
+    bits = hex_to_bin(data.strip())
+    return {1: (bits,), 2: (bits,)}
 
 
-def literal_value(packet):
-    bin_val = []
+def literal_value(packet: str) -> tuple[int, str]:
+    bin_val: list[str] = []
 
     while True:
         bit5 = packet[:5]
@@ -23,18 +25,18 @@ def literal_value(packet):
     return int("".join(bin_val), 2), packet
 
 
-def operator(packet):
+def operator(packet: str) -> tuple[list[PacketInfo], str]:
     length_type_id = packet[0]
-    packet_infos = []
+    packet_infos: list[PacketInfo] = []
 
     if length_type_id == "0":
         num_of_bits = int(packet[1:16], 2)
         packet = packet[16:]
-        nextPackets = packet[:num_of_bits]
+        next_packets = packet[:num_of_bits]
         packet = packet[num_of_bits:]
 
-        while nextPackets:
-            packet_info, nextPackets = packet_parser(nextPackets)
+        while next_packets:
+            packet_info, next_packets = packet_parser(next_packets)
             packet_infos.append(packet_info)
     else:
         num_of_packets = int(packet[1:12], 2)
@@ -47,13 +49,13 @@ def operator(packet):
     return packet_infos, packet
 
 
-def packet_parser(packet):
+def packet_parser(packet: str) -> tuple[PacketInfo, str]:
     version, packet_type_id, packet = (
         int(packet[:3], 2),
         int(packet[3:6], 2),
         packet[6:],
     )
-    packet_info = {
+    packet_info: PacketInfo = {
         "version": version,
         "versionSum": version,
         "packet_type_id": packet_type_id,
@@ -89,8 +91,8 @@ def packet_parser(packet):
     return packet_info, packet
 
 
-def part1(packet):
-    packet_infos = []
+def part1(packet: str) -> int:
+    packet_infos: list[PacketInfo] = []
     while packet and set(packet) != set(
         "0"
     ):  # stop when packet is empty or there are extra 0 bits
@@ -99,6 +101,6 @@ def part1(packet):
     return sum(packet_info.get("versionSum", 0) for packet_info in packet_infos)
 
 
-def part2(packet):
+def part2(packet: str) -> int | None:
     packet_info, packet = packet_parser(packet)
     return packet_info.get("value")

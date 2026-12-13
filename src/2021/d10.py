@@ -1,4 +1,4 @@
-openList, closeList = ["(", "[", "{", "<"], [")", "]", "}", ">"]
+open_list, close_list = ["(", "[", "{", "<"], [")", "]", "}", ">"]
 
 
 def parse(data: str) -> dict[int, tuple]:
@@ -6,61 +6,60 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (chunks,), 2: (chunks,)}
 
 
-def part1(chunks):
+def part1(chunks: list[str]) -> int:
     points = {")": 3, "]": 57, "}": 1197, ">": 25137}
 
-    chunkMap = dict(zip(closeList, openList, strict=False))
-    corruptChars = []
+    chunk_map = dict(zip(close_list, open_list, strict=False))
+    corrupt_chars: list[str] = []
 
     for chunk in chunks:
-        stack = []
+        stack: list[str] = []
         for char in chunk:
-            if char in openList:
+            if char in open_list:
                 stack.append(char)
-            elif char in closeList:
-                if chunkMap[char] == stack[-1]:
+            elif char in close_list:
+                if chunk_map[char] == stack[-1]:
                     stack.pop()
                 else:
-                    corruptChars.append(char)
+                    corrupt_chars.append(char)
                     break
 
-    return sum(points[corruptChar] for corruptChar in corruptChars)
+    return sum(points[corrupt_char] for corrupt_char in corrupt_chars)
 
 
-def part2(chunks):
-    def chunkScore(chunk):
+def part2(chunks: list[str]) -> int:  # noqa: C901
+    def chunk_score(chunk: list[str]) -> int:
         points = {")": 1, "]": 2, "}": 3, ">": 4}
         return sum((5**idx) * points[char] for idx, char in enumerate(chunk))
 
-    chunkMap = dict(zip(closeList, openList, strict=False))
-    reverseChunkMap = dict(zip(openList, closeList, strict=False))
-    incompleteChunks = []
+    chunk_map = dict(zip(close_list, open_list, strict=False))
+    reverse_chunk_map = dict(zip(open_list, close_list, strict=False))
+    incomplete_chunks: list[str] = []
 
     # Remove corrupted lines
     for chunk in chunks:
-        stack = []
-        incompleteChunks.append(chunk)
+        stack: list[str] = []
+        incomplete_chunks.append(chunk)
         for char in chunk:
-            if char in openList:
+            if char in open_list:
                 stack.append(char)
-            elif char in closeList:
-                if chunkMap[char] == stack[-1]:
+            elif char in close_list:
+                if chunk_map[char] == stack[-1]:
                     stack.pop()
                 else:
-                    incompleteChunks.pop()
+                    incomplete_chunks.pop()
                     break
 
     # Get scores of all completed chunks
-    chunkScores = []
-    for iChunk in incompleteChunks:
-        stack = []
-        for char in iChunk:
-            if char in openList:
+    chunk_scores: list[int] = []
+    for i_chunk in incomplete_chunks:
+        stack: list[str] = []
+        for char in i_chunk:
+            if char in open_list:
                 stack.append(char)
-            elif char in closeList:
-                if chunkMap[char] == stack[-1]:
-                    stack.pop()
-        completeChunk = [reverseChunkMap[char] for char in stack]
-        chunkScores.append(chunkScore(completeChunk))
+            elif char in close_list and chunk_map[char] == stack[-1]:
+                stack.pop()
+        complete_chunk = [reverse_chunk_map[char] for char in stack]
+        chunk_scores.append(chunk_score(complete_chunk))
 
-    return sorted(chunkScores)[len(chunkScores) // 2]
+    return sorted(chunk_scores)[len(chunk_scores) // 2]

@@ -7,9 +7,11 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (schematic,), 2: (schematic,)}
 
 
-def part1(schematic):
-    def check_part_number(schematic, r, c1, c2):
-        """Example:
+def part1(schematic: list[str]) -> int:
+    def check_part_number(schematic: list[str], r: int, c1: int, c2: int) -> bool:
+        """Check for a symbol around a part number.
+
+        Example:
                     <top>    .....
                     <side>   .633.  <side>
                     <bottom> ..#..
@@ -56,8 +58,10 @@ def part1(schematic):
     return sum(part_nums)
 
 
-def part2(schematic):
-    def check_for_gear(schematic, r, c1, c2, num):
+def part2(schematic: list[str]) -> int:
+    def check_for_gear(
+        schematic: list[str], r: int, c1: int, c2: int, num: int
+    ) -> None:
         max_row, max_col = len(schematic) - 1, len(schematic[0]) - 1
 
         start_row, end_row = max(0, r - 1), min(max_row, r + 1)
@@ -69,7 +73,7 @@ def part2(schematic):
                     gears[(row, col)].append(num)
 
     r = 0
-    gears = defaultdict(list)
+    gears: defaultdict[tuple[int, int], list[int]] = defaultdict(list)
     while r < len(schematic):
         c = 0
         while c < len(schematic[r]):

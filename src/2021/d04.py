@@ -1,15 +1,17 @@
-def parse(data) -> dict[int, tuple]:
-    bingoNums, *boards = data.split("\n\n")
-    bingoNums = bingoNums.strip().split(",")
-    for board_idx, board in enumerate(boards):
-        board = board.split("\n")
-        for row_idx, row in enumerate(board):
-            board[row_idx] = row.split()
-        boards[board_idx] = board
-    return {1: (bingoNums, boards), 2: (bingoNums, boards)}
+Board = list[list[str]]
 
 
-def checkBingo(board):
+def parse(data: str) -> dict[int, tuple]:
+    bingo_nums_raw, *board_blocks = data.split("\n\n")
+    bingo_nums = bingo_nums_raw.strip().split(",")
+    boards: list[Board] = []
+    for board_block in board_blocks:
+        board = [row.split() for row in board_block.split("\n")]
+        boards.append(board)
+    return {1: (bingo_nums, boards), 2: (bingo_nums, boards)}
+
+
+def check_bingo(board: Board) -> bool:
     for row in board:
         if row == ["X"] * 5:
             return True
@@ -20,59 +22,61 @@ def checkBingo(board):
     return False
 
 
-def markBoard(board, bingoNum):
+def mark_board(board: Board, bingo_num: str) -> bool:
     for row in board:
         for idx, num in enumerate(row):
-            if num == bingoNum:
+            if num == bingo_num:
                 row[idx] = "X"
                 return True
     return False
 
 
-def part1(bingoNums, boards):
-    bingoNums = iter(bingoNums.copy())
-    bingoBoard = bingoNum = None
+def part1(bingo_nums: list[str], boards: list[Board]) -> int:
+    bingo_nums_iter = iter(bingo_nums.copy())
+    bingo_board: Board | None = None
+    bingo_num: str | None = None
 
-    while not bingoBoard:
-        bingoNum = next(bingoNums)
-        markedBoards = [board for board in boards if markBoard(board, bingoNum)]
+    while not bingo_board:
+        bingo_num = next(bingo_nums_iter)
+        marked_boards = [board for board in boards if mark_board(board, bingo_num)]
 
-        for markedBoard in markedBoards:
-            if checkBingo(markedBoard):
-                bingoBoard = markedBoard
+        for marked_board in marked_boards:
+            if check_bingo(marked_board):
+                bingo_board = marked_board
                 break
 
-    sumOfBoard = 0
-    for row in bingoBoard:
+    sum_of_board = 0
+    for row in bingo_board:
         for num in row:
             if num != "X":
-                sumOfBoard += int(num)
+                sum_of_board += int(num)
 
-    assert bingoNum is not None
-    return sumOfBoard * int(bingoNum)
+    assert bingo_num is not None  # noqa: S101
+    return sum_of_board * int(bingo_num)
 
 
-def part2(bingoNums, boards):
-    bingoNums = iter(bingoNums.copy())
-    bingoBoard = bingoNum = None
+def part2(bingo_nums: list[str], boards: list[Board]) -> int:
+    bingo_nums_iter = iter(bingo_nums.copy())
+    bingo_board: Board | None = None
+    bingo_num: str | None = None
 
-    while not bingoBoard:
-        bingoNum = next(bingoNums)
-        markedBoards = [board for board in boards if markBoard(board, bingoNum)]
+    while not bingo_board:
+        bingo_num = next(bingo_nums_iter)
+        marked_boards = [board for board in boards if mark_board(board, bingo_num)]
 
-        for markedBoard in markedBoards:
-            if checkBingo(markedBoard):
+        for marked_board in marked_boards:
+            if check_bingo(marked_board):
                 if len(boards) > 1:
-                    boards.remove(markedBoard)
+                    boards.remove(marked_board)
                 else:
-                    bingoBoard = markedBoard
+                    bingo_board = marked_board
                     break
 
-    sumOfBoard = 0
-    for row in bingoBoard:
+    sum_of_board = 0
+    for row in bingo_board:
         for num in row:
             if num != "X":
-                sumOfBoard += int(num)
+                sum_of_board += int(num)
 
-    assert bingoNum is not None
-    return sumOfBoard * int(bingoNum)
+    assert bingo_num is not None  # noqa: S101
+    return sum_of_board * int(bingo_num)

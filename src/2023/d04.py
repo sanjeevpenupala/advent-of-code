@@ -6,7 +6,7 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (cards,), 2: (cards,)}
 
 
-def part1(data):
+def part1(data: list[str]) -> int:
     points = 0
     for line in data:
         line = line.strip()
@@ -20,8 +20,8 @@ def part1(data):
     return points
 
 
-def part2(data):
-    copies = Counter()
+def part2(data: list[str]) -> int:
+    copies: Counter[int] = Counter()
 
     for idx, line in enumerate(data, start=1):
         line = line.strip()

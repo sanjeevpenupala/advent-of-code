@@ -2,9 +2,9 @@ from collections import Counter
 
 
 def parse(data: str) -> dict[int, tuple]:
-    template = data.split("\n\n")[0].strip()
+    template = data.split("\n\n", maxsplit=1)[0].strip()
 
-    rules = {}
+    rules: dict[str, str] = {}
     for line in data.split("\n\n")[1].splitlines():
         search, insert = line.strip().split(" -> ")
         rules[search] = insert
@@ -12,14 +12,14 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (template, rules), 2: (template, rules)}
 
 
-def part1(template, rules):
+def part1(template: str, rules: dict[str, str]) -> int:
     polymer = template
-    for step in range(10):
-        polymer_copy = []
+    for _ in range(10):
+        polymer_copy: list[str] = []
         for idx in range(len(polymer) - 1):
             pair = polymer[idx : idx + 2]
             polymer_copy.append(f"{pair[0]}{rules[pair]}")
-        polymer = "".join([new_pair for new_pair in polymer_copy]) + polymer[-1]
+        polymer = "".join(polymer_copy) + polymer[-1]
 
     word_counts = Counter(polymer)
     most_common_count = word_counts.most_common()[0][1]
@@ -28,8 +28,14 @@ def part1(template, rules):
     return most_common_count - least_common_count
 
 
-def part2(template, rules):
-    def insertion(pair, step, mem, counts, rules):
+def part2(template: str, rules: dict[str, str]) -> int:
+    def insertion(
+        pair: str,
+        step: int,
+        mem: dict[tuple[str, int], Counter[str]],
+        counts: Counter[str],
+        rules: dict[str, str],
+    ) -> None:
         if step == 0:
             return
 

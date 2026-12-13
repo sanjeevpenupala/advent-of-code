@@ -2,7 +2,7 @@ import ast
 import re
 
 
-def add_rocks(cave, r1, r2):
+def add_rocks(cave: list[list[str]], r1: tuple[int, int], r2: tuple[int, int]) -> None:
     if r1[0] == r2[0]:
         rock_x = r1[0]
         rocks_y = range(min(r1[1], r2[1]), max(r1[1], r2[1]) + 1)
@@ -31,12 +31,12 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (cave1,), 2: (cave2,)}
 
 
-def print_cave(cave):
+def print_cave(cave: list[list[str]]) -> None:
     for row in cave:
         print("".join(row[450:550]))
 
 
-def drop_sand(cave, pos):
+def drop_sand(cave: list[list[str]], pos: tuple[int, int]) -> tuple[int, int]:
     pos_x, pos_y = pos
     if pos_y == len(cave) - 1:  # have reached the abyss
         return pos
@@ -54,7 +54,7 @@ def drop_sand(cave, pos):
     return pos
 
 
-def part1(cave):
+def part1(cave: list[list[str]]) -> int:
     sand_num = 0
     start = (500, 0)
 
@@ -72,7 +72,7 @@ def part1(cave):
     return sand_num - 1
 
 
-def part2(cave):
+def part2(cave: list[list[str]]) -> int:
     start = (500, 0)
     sand_num = 0
 

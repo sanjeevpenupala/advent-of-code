@@ -1,5 +1,7 @@
 import heapq
 
+from src.type_defs import Coord2D
+
 push, pop = heapq.heappush, heapq.heappop  # create aliases for heapq functions
 
 
@@ -8,71 +10,74 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (lines,), 2: (lines,)}
 
 
-def getSuccessors(cavern, state):
+def get_successors(
+    cavern: list[list[int]], state: Coord2D
+) -> list[tuple[int, Coord2D]]:
     length = len(cavern)
     row, col = state
-    successors = []
+    successors: list[tuple[int, Coord2D]] = []
 
-    for nextRow, nextCol in [
+    for next_row, next_col in [
         (row - 1, col),
         (row + 1, col),
         (row, col - 1),
         (row, col + 1),
     ]:
-        if 0 <= nextRow < length and 0 <= nextCol < length:
-            stepCost = cavern[nextRow][nextCol]
-            successors.append((stepCost, (nextRow, nextCol)))
+        if 0 <= next_row < length and 0 <= next_col < length:
+            step_cost = cavern[next_row][next_col]
+            successors.append((step_cost, (next_row, next_col)))
 
     return successors
 
 
-def uniformCostSearch(cavern):
+def uniform_cost_search(cavern: list[list[int]]) -> int | list:
     length = len(cavern)
-    start = (0, (0, 0))  # (gCost, state)
+    start = (0, (0, 0))  # (g_cost, state)
 
-    fringe, visited = [], set()
+    fringe: list[tuple[int, Coord2D]] = []
+    visited: set[Coord2D] = set()
     push(fringe, start)
 
     while fringe:
         node = pop(fringe)
-        gCost, state = node
+        g_cost, state = node
 
         if state in visited:
             continue
         visited.add(state)
 
         if state == (length - 1, length - 1):
-            return gCost
+            return g_cost
 
-        successors = getSuccessors(cavern, state)
-        for succ_stepCost, succ_state in successors:
-            succ_node = (gCost + succ_stepCost, succ_state)
+        successors = get_successors(cavern, state)
+        for succ_step_cost, succ_state in successors:
+            succ_node = (g_cost + succ_step_cost, succ_state)
             push(fringe, succ_node)
 
     return []
 
 
-def part1(data):
+def part1(data: list[str]) -> int | list:
     cavern = [[int(chiton) for chiton in row] for row in data]
-    return uniformCostSearch(cavern)
+    return uniform_cost_search(cavern)
 
 
-def part2(data):
-    length, newLength = len(data), len(data) * 5
+def part2(data: list[str]) -> int | list:
+    length, new_length = len(data), len(data) * 5
     cavern = [[int(chiton) for chiton in row] for row in data]
 
     # expand remainder of first row
     for row in cavern:
-        currRow = [int(chiton) for chiton in row]
+        curr_row = [int(chiton) for chiton in row]
         for _ in range(4):
-            nextRow = [(chiton % 9) + 1 for chiton in currRow]
-            row.extend(nextRow)
-            currRow = nextRow
+            next_row = [(chiton % 9) + 1 for chiton in curr_row]
+            row.extend(next_row)
+            curr_row = next_row
 
     # fill in rest of rows
-    for row_idx in range(length, newLength):
-        currRow = cavern[row_idx - length]
-        nextRow = [(chiton % 9) + 1 for chiton in currRow]
-        cavern.append(nextRow)
+    for row_idx in range(length, new_length):
+        curr_row = cavern[row_idx - length]
+        next_row = [(chiton % 9) + 1 for chiton in curr_row]
+        cavern.append(next_row)
 
-    return uniformCostSearch(cavern)
+    return uniform_cost_search(cavern)

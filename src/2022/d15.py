@@ -6,11 +6,13 @@ def parse(data: str) -> dict[int, tuple]:
     return {1: (lines,), 2: (lines,)}
 
 
-def manhattan_distance(p1, p2):
+def manhattan_distance(p1: tuple[int, ...], p2: tuple[int, ...]) -> int:
     return abs(p1[0] - p2[0]) + abs(p1[1] - p2[1])
 
 
-def find_coverage(sensor, cover_dist, y):
+def find_coverage(
+    sensor: tuple[int, ...], cover_dist: int, y: int
+) -> tuple[int, int] | None:
     y_range = (sensor[1] - cover_dist, sensor[1] + cover_dist)
     if y not in range(*y_range):
         return None
@@ -18,15 +20,15 @@ def find_coverage(sensor, cover_dist, y):
     # returns one of the range ends, depending which is closer to y
     end = min(y_range, key=lambda e: abs(e - y))
 
-    # using manhattan dist, it covers a "diamond shape" area, which follows the "2n - 1" formula
+    # using manhattan dist, it covers a "diamond shape" area,
+    # which follows the "2n - 1" formula
     x_cover_dist = 2 * (abs(end - y) + 1) - 1
 
-    x_cover_range = (sensor[0] - (x_cover_dist // 2), sensor[0] + (x_cover_dist // 2))
-    return x_cover_range
+    return (sensor[0] - (x_cover_dist // 2), sensor[0] + (x_cover_dist // 2))
 
 
-def remove_overlap(ranges, i):
-    """Make sure ranges are sorted before calling this function"""
+def remove_overlap(ranges: list[tuple[int, int]], i: int) -> None:
+    """Make sure ranges are sorted before calling this function."""
     if i >= len(ranges) - 1:
         return
 
@@ -47,7 +49,7 @@ def remove_overlap(ranges, i):
         remove_overlap(ranges, i + 1)
 
 
-def part1(data):
+def part1(data: list[str]) -> int:
     beacons = set()
     sensor_cover = {}
     y = 2_000_000
@@ -78,7 +80,7 @@ def part1(data):
     return covers - beacons_in_x_range
 
 
-def part2(data):
+def part2(data: list[str]) -> int:
     beacons = set()
     sensor_cover = {}
     max_bound = 4_000_000

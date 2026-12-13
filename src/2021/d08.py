@@ -1,15 +1,14 @@
 def parse(data: str) -> dict[int, tuple]:
-    input = data.splitlines()
-    input = [entry.split("|") for entry in input]
-    input = [[pattern.split(), output.split()] for pattern, output in input]
-    return {1: (input,), 2: (input,)}
+    entries = [entry.split("|") for entry in data.splitlines()]
+    notes = [[pattern.split(), output.split()] for pattern, output in entries]
+    return {1: (notes,), 2: (notes,)}
 
 
-def unique_digit(digit):
+def unique_digit(digit: str) -> bool:
     return len(digit) in {2, 3, 4, 7}
 
 
-def encode(pattern):
+def encode(pattern: list[str]) -> dict[str, str]:
     signal_mapping = dict.fromkeys("abcdefg", "")
 
     [digit1] = [digit for digit in pattern if len(digit) == 2]
@@ -41,15 +40,15 @@ def encode(pattern):
     return signal_mapping
 
 
-def decode(input, encoder):
-    return "".join(encoder[let] for let in input)
+def decode(signal: str, encoder: dict[str, str]) -> str:
+    return "".join(encoder[let] for let in signal)
 
 
-def part1(input):
-    return sum(sum(unique_digit(digit) for digit in outputs) for _, outputs in input)
+def part1(notes: list[list[list[str]]]) -> int:
+    return sum(sum(unique_digit(digit) for digit in outputs) for _, outputs in notes)
 
 
-def part2(input):
+def part2(notes: list[list[list[str]]]) -> int:
     output_values_sum = 0
     seg2num = {
         "abcefg": "0",
@@ -64,7 +63,7 @@ def part2(input):
         "abcdfg": "9",
     }
 
-    for pattern, output in input:
+    for pattern, output in notes:
         encoder = encode(pattern)
         decoded_num = []
         for seg in output:

@@ -1,44 +1,47 @@
+import json
+from collections.abc import Iterator
 from copy import deepcopy
 from math import ceil, floor
+from typing import Self
 
 
 class Integer:
-    def __init__(self, val=0):
+    def __init__(self, val: int = 0) -> None:
         self.val = int(val)
 
-    def __iadd__(self, val):
+    def __iadd__(self, val: int) -> Self:
         self.val += val
         return self
 
-    def __str__(self):
+    def __str__(self) -> str:
         return str(self.val)
 
-    def __repr__(self):
+    def __repr__(self) -> str:
         return str(self.val)
 
 
-def toInteger(container):
+def to_integer(container: list) -> list:
     for idx, ele in enumerate(container):
         if isinstance(ele, int):
             container[idx] = Integer(ele)
         else:
-            toInteger(ele)
+            to_integer(ele)
     return container
 
 
 def parse(data: str) -> dict[int, tuple]:
     lines = data.splitlines()
-    snums = [toInteger(eval(snum)) for snum in lines]
+    snums = [to_integer(json.loads(snum)) for snum in lines]
     return {1: (lines,), 2: (snums,)}
 
 
-def magnitude(snum):
+def magnitude(snum: list | Integer) -> int:
     if isinstance(snum, Integer):
         return snum.val
     return 3 * magnitude(snum[0]) + 2 * magnitude(snum[1])
 
 
-def flatten(container):
+def flatten(container: list) -> Iterator[Integer]:
     for ele in container:
         if isinstance(ele, list):
             yield from flatten(ele)
@@ -46,8 +49,8 @@ def flatten(container):
             yield ele
 
 
-def reduce(snum):
-    def explode(snum, flat_snum, lvl):
+def reduce(snum: list) -> list:  # noqa: C901
+    def explode(snum: list, flat_snum: list[Integer], lvl: int) -> bool:
         if lvl == 4:
             for idx, ele in enumerate(snum):
                 if isinstance(ele, list):
@@ -66,13 +69,12 @@ def reduce(snum):
                     return True
         else:
             for ele in snum:
-                if isinstance(ele, list):
-                    if explode(ele, flat_snum, lvl + 1):
-                        return True
+                if isinstance(ele, list) and explode(ele, flat_snum, lvl + 1):
+                    return True
 
         return False
 
-    def split(snum, flat_snum, lvl):
+    def split(snum: list, flat_snum: list[Integer], lvl: int) -> bool:
         for idx, ele in enumerate(snum):
             if isinstance(ele, list):
                 if split(ele, flat_snum, lvl + 1):
@@ -80,6 +82,7 @@ def reduce(snum):
             elif ele.val > 9:
                 snum[idx] = [Integer(floor(ele.val / 2)), Integer(ceil(ele.val / 2))]
                 return True
+        return False
 
     while True:
         flat_snum = list(flatten(snum))
@@ -92,24 +95,27 @@ def reduce(snum):
     return snum
 
 
-def add(snum1, snum2):
+def add(snum1: list, snum2: list) -> list:
     return [snum1, snum2]
 
 
-def part1(data):
-    snum1, snum2 = (toInteger(eval(data[0].strip())), toInteger(eval(data[1].strip())))
+def part1(data: list[str]) -> int:
+    snum1, snum2 = (
+        to_integer(json.loads(data[0].strip())),
+        to_integer(json.loads(data[1].strip())),
+    )
     result = add(snum1, snum2)
     reduce(result)
 
     for line in data[2:]:
-        new_snum = toInteger(eval(line.strip()))
+        new_snum = to_integer(json.loads(line.strip()))
         result = add(result, new_snum)
         reduce(result)
 
     return magnitude(result)
 
 
-def part2(snums):
+def part2(snums: list[list]) -> int:
     return max(
         magnitude(reduce(add(deepcopy(snum1), deepcopy(snum2))))
         for snum1 in snums

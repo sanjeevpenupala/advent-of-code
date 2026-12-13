@@ -1,12 +1,12 @@
 from collections import Counter
 
 
-def parse(data) -> dict[int, tuple]:
-    data = data.splitlines()
-    return {1: (data,), 2: (data,)}
+def parse(data: str) -> dict[int, tuple]:
+    bnums = data.splitlines()
+    return {1: (bnums,), 2: (bnums,)}
 
 
-def part1(bnums):
+def part1(bnums: list[str]) -> int:
     gamma_bin, epsilon_bin = [], []
     bits_length = len(bnums[0])
     bits = {"0", "1"}
@@ -23,7 +23,7 @@ def part1(bnums):
     return gamma_dec * epsilon_dec
 
 
-def part2(bnums):
+def part2(bnums: list[str]) -> int:
     oxygen_generator_bnums, co2_scrubber_bnums = bnums.copy(), bnums.copy()
 
     bit_position = 0
