@@ -15,7 +15,10 @@ from aocd.models import Puzzle
 
 EST = ZoneInfo("America/New_York")
 OPENROUTER_API_URL = "https://openrouter.ai/api/v1/chat/completions"
-DEFAULT_MODEL = "x-ai/grok-4.1-fast:free"
+# Free models only. Check https://openrouter.ai/models?q=free each year;
+# the model must support "structured_outputs".
+MODEL = "meta/muse-ember-1.1:free"
+FALLBACK_MODELS = ["nvidia/nemotron-3.5-super-vl:free"]
 
 
 def get_current_date_est() -> tuple[int, int]:
@@ -74,8 +77,6 @@ def extract_examples(year: int, day: int) -> list[dict[str, str]] | None:  # noq
         )
         return None
 
-    model = os.getenv("OPENROUTER_MODEL", DEFAULT_MODEL)
-
     try:
         puzzle_html = get_puzzle_html(year, day)
     except Exception as e:
@@ -114,7 +115,9 @@ def extract_examples(year: int, day: int) -> list[dict[str, str]] | None:  # noq
                     "Content-Type": "application/json",
                 },
                 json={
-                    "model": model,
+                    "model": MODEL,
+                    "models": [MODEL, *FALLBACK_MODELS],
+                    "provider": {"require_parameters": True},
                     "messages": [{"role": "user", "content": prompt}],
                     "response_format": {
                         "type": "json_schema",
