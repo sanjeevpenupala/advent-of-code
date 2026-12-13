@@ -111,7 +111,9 @@ Each `src/YYYY/dDD.py` defines three functions:
 | `part1(*args)` | The tuple `parse` returned under key `1`, unpacked | The answer                                                  |
 | `part2(*args)` | The tuple under key `2`, unpacked                  | The answer                                                  |
 
-Rename the template's generic `data` parameters to what they hold:
+Rename the template's generic parameters to what they hold. For how to pick names, see [docs/naming.md](docs/naming.md).
+
+Example:
 
 ```python
 def parse(data: str) -> dict[int, tuple]:
@@ -165,6 +167,9 @@ tests/
 scripts/
   generate.py          behind poe gen
   extract_examples.py  behind poe extract (OpenRouter call)
+  list_utils.py        behind poe utils
+docs/
+  naming.md        how to name variables
 templates/         starting files that gen copies
 prek.toml          git hooks
 pyproject.toml     deps, ruff config, poe tasks
@@ -172,6 +177,40 @@ pyproject.toml     deps, ruff config, poe tasks
 
 Real puzzle inputs are not in the repo: [advent-of-code-data](https://github.com/wimglenn/advent-of-code-data) downloads and caches them under `~/.config/aocd/`.
 
-## Git hooks
+## Code quality
 
-[prek](https://prek.j178.dev) runs the hooks in `prek.toml` on every commit: file hygiene checks, gitleaks (blocks committed secrets), typos, markdownlint, prettier, taplo, ruff, ty, and a Conventional Commits check on the message. Ruff lint is off for 2021 to 2024 (`per-file-ignores` in `pyproject.toml`), since that code predates the rules. ty checks every year. Its hook checks the whole project on every commit, not only changed files, because a change in one file can break another.
+Three Astral tools check every file, in every year:
+
+| Tool | Job                                               | Run by hand           |
+| ---- | ------------------------------------------------- | --------------------- |
+| ruff | Lint and format                                   | `poe lint`, `poe fmt` |
+| ty   | Type check                                        | `poe types`           |
+| prek | Runs both (and more) as git hooks on every commit | `poe hooks`           |
+
+`poe check` runs lint, format and type check in one go.
+
+### Ruff: every rule on, exceptions listed
+
+`pyproject.toml` turns on every ruff rule (`select = ["ALL"]`), then turns rules off one at a time. Each ignore has a comment saying why, and falls into one of three groups:
+
+- **Clashes with another tool:** `COM812` fights `ruff format`.
+- **Doesn't fit an AoC repo:** `T201` (print is the output), `PLR2004` (puzzle constants are magic numbers), `CPY001` (no license headers), `INP001` (year folders are namespace packages on purpose), `TD002`/`TD003`/`FIX002` (TODOs with no author or ticket are fine here).
+- **Doesn't pay off for scripts:** `TC001`/`TC003`. Since Python 3.14, type hints are evaluated lazily, so moving typing-only imports behind `if TYPE_CHECKING:` saves only microseconds.
+
+Docstrings are required only in `src/utils.py` and `src/type_defs.py`, because `poe utils` prints them. Solutions, the template and the tooling scripts skip them (`per-file-ignores`).
+
+To add an exception: put the rule in `ignore` (or `per-file-ignores` if it applies to only some files) with a comment saying why. For one line, use `# noqa: <code>` instead.
+
+### ty
+
+ty uses the project's dependencies from `pyproject.toml`. Its hook checks the whole project on every commit, not only changed files, because a change in one file can break another.
+
+### Git hooks
+
+[prek](https://prek.j178.dev) runs the hooks in `prek.toml` on every commit: file hygiene checks, gitleaks (blocks committed secrets), typos, markdownlint, prettier, taplo, ruff, ty, and a Conventional Commits check on the message.
+
+To skip one hook for one commit (for example, a part 1 commit whose part 2 stub has an unused argument):
+
+```bash
+SKIP=ruff-check git commit -m "feat: 2026 day 01 part 1"
+```
