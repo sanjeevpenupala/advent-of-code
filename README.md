@@ -193,7 +193,7 @@ Three Astral tools check every file, in every year:
 
 `pyproject.toml` turns on every ruff rule (`select = ["ALL"]`), then turns rules off one at a time. Each ignore has a comment saying why, and falls into one of three groups:
 
-- **Clashes with another tool:** `COM812` fights `ruff format`.
+- **Clashes with the formatter:** the 13 rules [ruff's docs](https://docs.astral.sh/ruff/formatter/#conflicting-lint-rules) say to turn off when using `ruff format` (`W191`, `E111`, `Q000`, `COM812` and others). `ruff format` already handles what they check, and leaving them on lets the two tools disagree.
 - **Doesn't fit an AoC repo:** `T201` (print is the output), `PLR2004` (puzzle constants are magic numbers), `CPY001` (no license headers), `INP001` (year folders are namespace packages on purpose), `TD002`/`TD003`/`FIX002` (TODOs with no author or ticket are fine here).
 - **Doesn't pay off for scripts:** `TC001`/`TC003`. Since Python 3.14, type hints are evaluated lazily, so moving typing-only imports behind `if TYPE_CHECKING:` saves only microseconds.
 
