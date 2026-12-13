@@ -25,7 +25,15 @@ Do these once, before day 1.
    2. Open DevTools > Application > Cookies > `https://adventofcode.com`.
    3. Copy the `session` value into `.env` as `AOC_SESSION=...`.
 4. Check that `OPENROUTER_API_KEY` in `.env` still works, and that the free model in `scripts/extract_examples.py` (`MODEL`) still exists at [openrouter.ai/models?q=free](https://openrouter.ai/models?q=free). Free models come and go; pick one that lists "structured outputs".
-5. Bump the git hook versions:
+5. Move to the newest Python (check [python.org/downloads](https://www.python.org/downloads/)). Replace `3.15` with the new version in both places, then confirm `poe test -y 2025 -d 1` still passes:
+
+   ```bash
+   uv python pin 3.15
+   ```
+
+   Also set `requires-python = ">=3.15"` in `pyproject.toml`. Ruff and ty read it to know which syntax is allowed.
+
+6. Bump the git hook versions:
 
    ```bash
    uv run prek update

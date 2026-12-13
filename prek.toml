@@ -2,6 +2,8 @@
 # Install once: `uv run poe setup`. Run on everything: `uv run prek run --all-files`.
 
 default_install_hook_types = ["pre-commit", "commit-msg"]
+# File hooks run on staged files only, not on the commit message.
+default_stages = ["pre-commit"]
 
 [update]
 cooldown_days = 7
@@ -10,21 +12,21 @@ cooldown_days = 7
 [[repos]]
 repo = "builtin"
 hooks = [
-  { id = "check-merge-conflict" },
-  { id = "check-case-conflict" },
-  { id = "check-illegal-windows-names" },
-  { id = "check-added-large-files" },
-  { id = "check-yaml" },
-  { id = "check-toml" },
-  { id = "check-json" },
-  { id = "trailing-whitespace", args = [
-    "--markdown-linebreak-ext=md",
-  ] },
-  { id = "end-of-file-fixer" },
-  { id = "fix-byte-order-marker" },
-  { id = "mixed-line-ending", args = [
-    "--fix=lf",
-  ] },
+    { id = "check-merge-conflict" },
+    { id = "check-case-conflict" },
+    { id = "check-illegal-windows-names" },
+    { id = "check-added-large-files" },
+    { id = "check-yaml" },
+    { id = "check-toml" },
+    { id = "check-json" },
+    { id = "trailing-whitespace", args = [
+        "--markdown-linebreak-ext=md",
+    ] },
+    { id = "end-of-file-fixer" },
+    { id = "fix-byte-order-marker" },
+    { id = "mixed-line-ending", args = [
+        "--fix=lf",
+    ] },
 ]
 
 # Secrets: blocks committing the AOC session token or OpenRouter key.

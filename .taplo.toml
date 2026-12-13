@@ -1,0 +1,4 @@
+# Match uv's TOML style so `uv add` and taplo stop reformatting each other.
+[formatting]
+array_auto_collapse = false
+indent_string = "    "
