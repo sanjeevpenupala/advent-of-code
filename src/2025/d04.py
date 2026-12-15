@@ -1,5 +1,5 @@
 from src.type_defs import Grid, Pair
-from src.utils import out_of_bounds
+from src.utils import is_in_bounds
 
 DIRECTIONS = {
     "up": (-1, 0),
@@ -31,7 +31,7 @@ def is_accessible(grid: Grid[str], position: Pair) -> bool:
         neighbor_row, neighbor_col = row + dr, col + dc
 
         if (
-            not out_of_bounds(len(grid), len(grid[0]), neighbor_row, neighbor_col)
+            is_in_bounds(len(grid), len(grid[0]), neighbor_row, neighbor_col)
             and grid[neighbor_row][neighbor_col] == ROLL
         ):
             adjacent_rolls += 1

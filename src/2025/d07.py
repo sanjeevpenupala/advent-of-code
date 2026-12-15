@@ -1,7 +1,7 @@
 from functools import cache
 
 from src.type_defs import Grid, Pair
-from src.utils import out_of_bounds
+from src.utils import is_in_bounds
 
 # Manifold symbols
 SPLITTER = "^"
@@ -25,7 +25,7 @@ def part1(grid: Grid[str]) -> int:
         seen_positions.add(position)
 
         row_idx, col_idx = position
-        if out_of_bounds(row_count, col_count, row_idx, col_idx):
+        if not is_in_bounds(row_count, col_count, row_idx, col_idx):
             return 0
 
         if grid[row_idx][col_idx] == SPLITTER:
@@ -49,7 +49,7 @@ def part2(grid: Grid[str]) -> int:
         """Count timelines created by a single quantum particle."""
         row_idx, col_idx = position
 
-        if out_of_bounds(row_count, col_count, row_idx, col_idx):
+        if not is_in_bounds(row_count, col_count, row_idx, col_idx):
             return 1  # Particle exits manifold: one complete timeline
 
         if grid[row_idx][col_idx] == SPLITTER:

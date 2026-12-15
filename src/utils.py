@@ -8,19 +8,19 @@ from src.type_defs import Grid, Pair, T, TComparable
 # --- Grids ---
 
 
-def out_of_bounds(row_len: int, col_len: int, row: int, col: int) -> bool:
-    """Check if a position is out of bounds for a grid of given dimensions.
+def is_in_bounds(row_count: int, col_count: int, row: int, col: int) -> bool:
+    """Check whether a position lies inside a grid of the given size.
 
     Args:
-        row_len: The number of rows in the grid.
-        col_len: The number of columns in the grid.
+        row_count: The number of rows in the grid.
+        col_count: The number of columns in the grid.
         row: The row index to check.
         col: The column index to check.
 
     Returns:
-        True if the position is out of bounds, False otherwise.
+        True if the position is inside the grid, False otherwise.
     """
-    return not (0 <= row < row_len and 0 <= col < col_len)
+    return 0 <= row < row_count and 0 <= col < col_count
 
 
 def wrap_step(

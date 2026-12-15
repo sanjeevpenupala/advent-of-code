@@ -2,7 +2,7 @@ from collections import deque
 from collections.abc import Generator
 
 from src.type_defs import Grid, Pair
-from src.utils import out_of_bounds
+from src.utils import is_in_bounds
 
 
 def parse(data: str) -> dict[int, tuple]:
@@ -24,7 +24,7 @@ def find_trailends(trailhead: Pair, top_map: Grid) -> list[Pair]:
         for dr, dc in [(1, 0), (0, 1), (-1, 0), (0, -1)]:
             next_row, next_col = row + dr, col + dc
             if (
-                not out_of_bounds(rows, cols, next_row, next_col)
+                is_in_bounds(rows, cols, next_row, next_col)
                 and top_map[next_row][next_col] == top_map[row][col] + 1
             ):
                 yield (next_row, next_col)

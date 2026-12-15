@@ -2,7 +2,7 @@ from collections import defaultdict
 from itertools import combinations
 
 from src.type_defs import Pair
-from src.utils import out_of_bounds
+from src.utils import is_in_bounds
 
 
 def parse(data: str) -> dict[int, tuple]:
@@ -30,7 +30,7 @@ def part1(antennas: defaultdict[str, set[Pair]], grid_dims: Pair) -> int:
             antinodes.update(
                 antinode
                 for antinode in (antinode_1, antinode_2)
-                if not out_of_bounds(*grid_dims, *antinode)
+                if is_in_bounds(*grid_dims, *antinode)
             )
 
     return len(antinodes)
@@ -45,10 +45,10 @@ def part2(antennas: defaultdict[str, set[Pair]], grid_dims: Pair) -> int:
             antinode_1 = pos_1[0] - slope[0], pos_1[1] - slope[1]
             antinode_2 = pos_1[0] + slope[0], pos_1[1] + slope[1]
 
-            while not out_of_bounds(*grid_dims, *antinode_1):
+            while is_in_bounds(*grid_dims, *antinode_1):
                 antinodes.add(antinode_1)
                 antinode_1 = antinode_1[0] - slope[0], antinode_1[1] - slope[1]
-            while not out_of_bounds(*grid_dims, *antinode_2):
+            while is_in_bounds(*grid_dims, *antinode_2):
                 antinodes.add(antinode_2)
                 antinode_2 = antinode_2[0] + slope[0], antinode_2[1] + slope[1]
 
